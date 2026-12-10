@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Greatest Gift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: full-screen slide deck, "night over Bethlehem" — deep night sky, one gold star as the accent, team colours as semantic markers. Single dark world by choice. */
+:root {
+  color-scheme: dark;
+  --night: #0e1930;
+  --night-2: #16264a;
+  --night-3: #1f3360;
+  --ink: #f5f0e3;
+  --muted: #a8b3cc;
+  --gold: #f4c24f;
+  --gold-soft: rgba(244, 194, 79, .14);
+  --line: rgba(168, 179, 204, .22);
+
+  --team-stars: #f4c24f;
+  --team-angels: #5aa9f0;
+  --team-bells: #e8584f;
+  --team-trees: #43b072;
+  --team-shepherds: #eef2f7;
+
+  --f-display: "Fredoka", "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --f-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --t-hero: clamp(2.6rem, 9vmin, 6.5rem);
+  --t-h: clamp(1.9rem, 6vmin, 4.2rem);
+  --t-sub: clamp(1.15rem, 3vmin, 2rem);
+  --t-body: clamp(1rem, 2.5vmin, 1.6rem);
+  --t-small: clamp(.85rem, 1.9vmin, 1.15rem);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  background: var(--night);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: var(--t-body);
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+/* Sky: a few soft star specks layered on a night gradient */
+.sky {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1px 1px at 28% 62%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 47% 12%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1px 1px at 66% 40%, rgba(255,255,255,.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 83% 22%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1px 1px at 91% 70%, rgba(255,255,255,.45), transparent 60%),
+    radial-gradient(1px 1px at 7% 84%, rgba(255,255,255,.4), transparent 60%),
+    radial-gradient(1.5px 1.5px at 55% 88%, rgba(255,255,255,.35), transparent 60%),
+    radial-gradient(ellipse at 80% -10%, rgba(244,194,79,.16), transparent 55%),
+    linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
+}
+
+.deck { position: relative; z-index: 1; height: 100%; }
+
+.slide {
+  position: absolute; inset: 0;
+  overflow-y: auto;
+  padding-block: clamp(20px, 5vmin, 56px) calc(84px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; justify-content: center;
+  visibility: hidden; opacity: 0;
+  transition: opacity .35s ease, visibility 0s linear .35s;
+}
+.slide.is-active { visibility: visible; opacity: 1; transition: opacity .35s ease; }
+
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; display: flex; flex-direction: column; gap: clamp(14px, 3vmin, 32px); }
+
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; margin: 0; text-wrap: balance; line-height: 1.08; }
+h1 { font-size: var(--t-hero); }
+h2 { font-size: var(--t-h); }
+h3 { font-size: var(--t-sub); font-weight: 500; }
+p { margin: 0; }
+
+.eyebrow {
+  font-family: var(--f-body); font-weight: 800; font-size: var(--t-small);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+  display: flex; flex-wrap: wrap; gap: .4em 1em; align-items: center;
+}
+.eyebrow .pill {
+  border: 1.5px solid var(--gold); border-radius: 999px; padding: .15em .75em;
+  letter-spacing: .06em;
+}
+.muted { color: var(--muted); }
+
+/* ---------- Title slide ---------- */
+.title-slide .wrap { align-items: center; text-align: center; gap: clamp(12px, 2.5vmin, 26px); }
+.star {
+  width: clamp(70px, 16vmin, 150px); height: auto;
+  filter: drop-shadow(0 0 28px rgba(244,194,79,.55));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slide.is-active .star { animation: twinkle 3.2s ease-in-out infinite; }
+  @keyframes twinkle { 50% { transform: scale(1.06) rotate(4deg); filter: drop-shadow(0 0 40px rgba(244,194,79,.8)); } }
+}
+.title-slide h1 span { color: var(--gold); }
+.title-meta {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .5em 1.4em;
+  font-size: var(--t-sub); font-weight: 700; color: var(--muted);
+}
+.verse {
+  font-size: var(--t-body); color: var(--ink); max-width: 38ch;
+  border-top: 1px solid var(--line); padding-top: 1em; font-style: italic;
+}
+.verse cite { display: block; font-style: normal; font-weight: 800; color: var(--gold); font-size: var(--t-small); letter-spacing: .08em; margin-top: .4em; }
+
+/* ---------- Program ---------- */
+.program { display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--line); }
+.program > div {
+  padding: clamp(6px, 1.25vmin, 12px) clamp(8px, 1.6vmin, 18px);
+  border-bottom: 1px solid var(--line);
+}
+.program .time { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.program .what { display: flex; flex-wrap: wrap; gap: .2em 1em; align-items: baseline; }
+.program .what b { font-family: var(--f-display); font-weight: 500; font-size: 1.08em; }
+.program .what small { color: var(--muted); font-size: var(--t-small); }
+.program .hl { background: var(--gold-soft); }
+.program .hl.time { color: var(--gold); }
+.program .opt b::after { content: "optional"; font-family: var(--f-body); font-size: .62em; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--night); background: var(--muted); border-radius: 999px; padding: .1em .6em; margin-left: .6em; vertical-align: middle; }
+
+/* ---------- Teams ---------- */
+.teams { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 2vmin, 20px); }
+.team {
+  background: var(--night-3); border-radius: 18px;
+  padding: clamp(14px, 2.6vmin, 26px) clamp(12px, 2vmin, 20px);
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: .5em;
+  border-top: 6px solid var(--c);
+}
+.team .badge {
+  width: clamp(44px, 9vmin, 84px); aspect-ratio: 1; border-radius: 50%;
+  background: var(--c); display: grid; place-items: center;
+}
+.team .badge svg { width: 58%; height: 58%; }
+.team h3 { font-weight: 600; }
+.team .colour { font-size: var(--t-small); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.team .cheer { font-family: var(--f-display); font-weight: 500; color: var(--c); font-size: 1.05em; line-height: 1.2; }
+.note { font-size: var(--t-small); color: var(--muted); text-align: center; }
+
+/* ---------- Rules & points ---------- */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 4vmin, 48px); align-items: start; }
+.rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .7em; }
+.rules li { display: flex; gap: .7em; align-items: baseline; }
+.rules li::before { content: ""; flex: none; width: .55em; height: .55em; background: var(--gold); transform: rotate(45deg) translateY(-.1em); }
+.podium { display: flex; align-items: flex-end; gap: clamp(6px, 1.4vmin, 14px); height: clamp(150px, 30vmin, 280px); }
+.podium div {
+  flex: 1; background: var(--night-3); border-radius: 10px 10px 0 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding-top: .5em; gap: .1em; border-top: 4px solid var(--gold);
+}
+.podium .pts { font-family: var(--f-display); font-weight: 700; font-size: var(--t-h); color: var(--gold); line-height: 1; font-variant-numeric: tabular-nums; }
+.podium .place { font-size: var(--t-small); font-weight: 800; color: var(--muted); }
+.signals { display: flex; flex-direction: column; gap: .5em; margin-top: 1em; }
+.signals div { display: flex; gap: .8em; align-items: baseline; }
+.signals b { color: var(--gold); min-width: 7.5em; }
+
+/* ---------- Game slides ---------- */
+.game-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(18px, 4vmin, 48px); align-items: start; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: .75em; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 1.9em 1fr; gap: .6em; align-items: baseline; }
+.steps li::before {
+  content: counter(s); font-family: var(--f-display); font-weight: 600;
+  width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center;
+  background: var(--gold); color: var(--night); font-size: .9em; transform: translateY(.15em);
+}
+.side { display: flex; flex-direction: column; gap: clamp(12px, 2.4vmin, 22px); }
+.box { background: var(--night-3); border-radius: 16px; padding: clamp(12px, 2.2vmin, 22px); display: flex; flex-direction: column; gap: .45em; }
+.box h4 { margin: 0; font-size: var(--t-small); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.box ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: .25em; }
+.box p, .box li { font-size: calc(var(--t-body) * .9); }
+.box.age h4 { color: var(--team-angels); }
+
+/* Icebreaker tiles */
+.actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 2vmin, 20px); }
+.action { background: var(--night-3); border-radius: 18px; padding: clamp(12px, 2.4vmin, 24px); display: flex; flex-direction: column; gap: .2em; }
+.action b { font-family: var(--f-display); font-weight: 600; font-size: var(--t-sub); color: var(--gold); }
+
+/* chips */
+.chips { display: flex; flex-wrap: wrap; gap: .5em; }
+.chip { border: 1.5px solid var(--line); border-radius: 999px; padding: .3em .9em; font-weight: 700; font-size: calc(var(--t-body) * .9); }
+
+.callout {
+  border-left: 4px solid var(--gold); padding: .4em 0 .4em 1em;
+  font-family: var(--f-display); font-weight: 500; font-size: var(--t-sub);
+}
+
+/* Left-Right story */
+.story { display: flex; flex-direction: column; gap: .85em; max-width: 62ch; font-size: calc(var(--t-body) * 1.06); line-height: 1.55; }
+.L, .R { font-family: var(--f-display); font-weight: 700; letter-spacing: .04em; padding: 0 .3em; border-radius: 6px; color: var(--night); white-space: nowrap; }
+.L { background: var(--team-angels); }
+.R { background: var(--team-bells); }
+.story-head { display: flex; flex-wrap: wrap; gap: .6em 1.5em; align-items: baseline; justify-content: space-between; }
+.legend { display: flex; flex-wrap: wrap; gap: .6em 1.2em; font-size: var(--t-small); font-weight: 700; color: var(--muted); }
+
+/* Closing */
+.close-slide .wrap { align-items: center; text-align: center; }
+.repeat { display: flex; flex-direction: column; gap: .15em; font-family: var(--f-display); font-weight: 600; font-size: var(--t-h); line-height: 1.12; }
+.repeat span:last-child { color: var(--gold); }
+
+/* ---------- Controls ---------- */
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; gap: 12px;
+  background: linear-gradient(180deg, transparent, rgba(14,25,48,.92) 40%);
+}
+.dots { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.dot {
+  width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: var(--line);
+}
+.dot[aria-current="true"] { background: var(--gold); transform: scale(1.3); }
+.nav {
+  font: 700 15px/1 var(--f-body); color: var(--ink); background: var(--night-3);
+  border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums;
+}
+.nav:hover { border-color: var(--gold); }
+.nav:disabled { opacity: .35; cursor: default; }
+.count { font-weight: 800; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: center; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 860px) {
+  .teams { grid-template-columns: repeat(2, 1fr); }
+  .game-grid, .two-col { grid-template-columns: 1fr; }
+  .actions { grid-template-columns: repeat(2, 1fr); }
+  .slide { justify-content: flex-start; }
+}
+@media (max-width: 480px) {
+  .dots { display: none; }
+  .bar { justify-content: space-between; }
+  .program { grid-template-columns: 1fr; }
+  .program .time { border-bottom: 0; padding-bottom: 0; }
+  .program .hl.time { background: var(--gold-soft); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.is-active { transition: none; }
+}
+body { margin: 0; }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<main class="deck" id="deck">
+
+  <!-- 1. Title -->
+  <section class="slide title-slide is-active" aria-label="Title">
+    <div class="wrap">
+      <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#f4c24f" points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></svg>
+      <p class="eyebrow">Kids Church Christmas Celebration</p>
+      <h1>Jesus, <span>the Greatest Gift!</span></h1>
+      <div class="title-meta"><span>Saturday, 12 December</span><span>1:00 – 3:00 pm</span><span>Ages 4 – 11</span></div>
+      <p class="verse">“For God so loved the world that he gave his one and only Son.”<cite>John 3:16</cite></p>
+    </div>
+  </section>
+
+  <!-- 2. Program -->
+  <section class="slide" aria-label="Program">
+    <div class="wrap">
+      <p class="eyebrow">Today’s program</p>
+      <div class="program">
+        <div class="time">1:00</div><div class="what"><b>Presentation practice</b></div>
+        <div class="time">1:25</div><div class="what"><b>Praise &amp; worship</b><small>2 songs</small></div>
+        <div class="time">1:32</div><div class="what"><b>Welcome &amp; teams</b><small>Form 4 teams, then team cheers</small></div>
+        <div class="time">1:42</div><div class="what"><b>The Greatest Gift</b><small>Story, gift box &amp; prayer</small></div>
+        <div class="time hl">1:57</div><div class="what hl"><b>Christmas games</b><small>Snowball Relay · Star Pass · Freeze Dance</small></div>
+        <div class="time">2:40</div><div class="what"><b>Gift Exchange</b><small>Left-Right Christmas story</small></div>
+        <div class="time">2:50</div><div class="what"><b>Group photo</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Teams -->
+  <section class="slide" aria-label="Teams">
+    <div class="wrap">
+      <p class="eyebrow">Find your team</p>
+      <h2>Four teams, one big cheer each</h2>
+      <div class="teams">
+        <div class="team" style="--c: var(--team-stars)">
+          <div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#0e1930" points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></svg></div>
+          <h3>Stars</h3><span class="colour">Yellow</span><span class="cheer">“Shine for Jesus!”</span>
+        </div>
+        <div class="team" style="--c: var(--team-angels)">
+          <div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="22" rx="22" ry="8" fill="none" stroke="#0e1930" stroke-width="7"/><polygon fill="#0e1930" points="50,36 80,92 20,92"/></svg></div>
+          <h3>Angels</h3><span class="colour">Blue</span><span class="cheer">“Glory to God!”</span>
+        </div>
+        <div class="team" style="--c: var(--team-bells)">
+          <div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#0e1930" d="M50 10c-18 0-26 16-26 34v20L14 78h72L76 64V44c0-18-8-34-26-34z"/><circle cx="50" cy="86" r="8" fill="#0e1930"/></svg></div>
+          <h3>Bells</h3><span class="colour">Red</span><span class="cheer">“Ring the good news!”</span>
+        </div>
+        <div class="team" style="--c: var(--team-trees)">
+          <div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#0e1930" points="50,6 78,46 64,46 86,78 14,78 36,46 22,46"/><rect x="43" y="78" width="14" height="14" fill="#0e1930"/></svg></div>
+          <h3>Christmas Trees</h3><span class="colour">Green</span><span class="cheer">“Grow in God’s love!”</span>
+        </div>
+      </div>
+      <p class="note">About 12–13 kids per team, big and small mixed together, with one adult leader each.</p>
+    </div>
+  </section>
+
+  <!-- 4. Rules & points -->
+  <section class="slide" aria-label="Game rules and points">
+    <div class="wrap">
+      <p class="eyebrow">Before we play</p>
+      <div class="two-col">
+        <div class="side">
+          <h2>Game rules</h2>
+          <ul class="rules">
+            <li>Walk, don’t run.</li>
+            <li>Listen to your team leader.</li>
+            <li>Big kids help the little ones.</li>
+            <li>Cheer for every team!</li>
+          </ul>
+          <div class="signals">
+            <div><b>Whistle</b><span>Start or stop</span></div>
+            <div><b>Hand up</b><span>Everyone quiet</span></div>
+          </div>
+        </div>
+        <div class="side">
+          <h2>Points</h2>
+          <div class="podium" aria-label="1st place 4 points, 2nd 3, 3rd 2, 4th 1">
+            <div style="height:100%"><span class="pts">4</span><span class="place">1st</span></div>
+            <div style="height:78%"><span class="pts">3</span><span class="place">2nd</span></div>
+            <div style="height:56%"><span class="pts">2</span><span class="place">3rd</span></div>
+            <div style="height:34%"><span class="pts">1</span><span class="place">4th</span></div>
+          </div>
+          <p class="muted">Every team scores in every game. Most points at the end wins a prize.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Snowball Spoon Relay -->
+  <section class="slide" aria-label="Game 1: Snowball Spoon Relay">
+    <div class="wrap">
+      <p class="eyebrow"><span>Game 1</span><span class="pill">8–12 min</span><span class="pill">Team relay</span></p>
+      <h2>Snowball Spoon Relay</h2>
+      <div class="game-grid">
+        <ol class="steps">
+          <li>Line up behind your team’s tape.</li>
+          <li>On the whistle, put a snowball on the spoon and <b>walk</b> to your bowl.</li>
+          <li>Drop it in, walk back, and pass the spoon to the next player.</li>
+          <li>Dropped it? Pick it up and keep going from that spot.</li>
+          <li>After 4 minutes, the whistle blows. Most snowballs in the bowl wins!</li>
+        </ol>
+        <div class="side">
+          <div class="box"><h4>You need</h4><ul><li>4 big spoons, 4 bowls</li><li>60+ cotton balls</li><li>Tape for start lines</li><li>Bowls about 4–5 m away</li></ul></div>
+          <div class="box age"><h4>Ages 4–6</h4><p>Carry the snowball in your hand, or walk with a big buddy.</p></div>
+          <div class="box age"><h4>Round 2</h4><p>Round 1 is practice. Round 2 counts for points.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Build the Christmas Tree -->
+  <section class="slide" aria-label="Game 2: Star Pass">
+    <div class="wrap">
+      <p class="eyebrow"><span>Game 2</span><span class="pill">8–12 min</span><span class="pill">Team relay</span></p>
+      <h2>Star Pass: Over &amp; Under</h2>
+      <div class="game-grid">
+        <ol class="steps">
+          <li>Each team stands in one straight line, all facing the front.</li>
+          <li>The first player holds the star. On the whistle, pass it <b>over</b> your head.</li>
+          <li>The next player passes it <b>under</b> their legs. Keep going: over, under, over, under…</li>
+          <li>The last player walks the star to the front of the line and starts again.</li>
+          <li>When the first player is back at the front, the whole team sits down and shouts its cheer. First team sitting wins!</li>
+        </ol>
+        <div class="side">
+          <div class="box"><h4>You need</h4><ul><li>4 paper stars (or any soft ball)</li><li>That’s it!</li></ul></div>
+          <div class="box age"><h4>Ages 4–6</h4><p>Can pass it to the side instead. Big kids stand next to the little ones to help.</p></div>
+          <div class="box age"><h4>Rounds</h4><p>Play 3 rounds. In round 3, everyone passes it <b>under</b> only!</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Freeze Dance -->
+  <section class="slide" aria-label="Game 3: Christmas Freeze Dance">
+    <div class="wrap">
+      <p class="eyebrow"><span>Game 3</span><span class="pill">5–8 min</span><span class="pill">Everyone</span></p>
+      <h2>Christmas Freeze Dance</h2>
+      <div class="game-grid">
+        <ol class="steps">
+          <li>Music on: dance in your own space.</li>
+          <li>Music off: <b>FREEZE</b> in the pose that’s called out!</li>
+          <li>Moved? No problem. Do a funny forfeit and jump back in.</li>
+          <li>Nobody sits out. Play 5–6 rounds.</li>
+        </ol>
+        <div class="side">
+          <div class="box"><h4>Freeze like a…</h4>
+            <div class="chips"><span class="chip">Angel</span><span class="chip">Sheep</span><span class="chip">Snowman</span><span class="chip">Star</span><span class="chip">Shepherd looking at the star</span><span class="chip">Wise man with a gift</span></div>
+          </div>
+          <div class="box age"><h4>Funny forfeits</h4><p>3 sheep “BAA”s · Spin like an ornament · Jingle like a bell</p></div>
+          <div class="box age"><h4>Points</h4><p>Leaders watch another team. Best-frozen team each round gets +1.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Backup: Nativity Puzzle -->
+  <section class="slide" aria-label="Backup game: Nativity Puzzle">
+    <div class="wrap">
+      <p class="eyebrow"><span>Backup game · only if needed</span><span class="pill">5–8 min</span><span class="pill">Quiet &amp; seated</span></p>
+      <h2>Nativity Puzzle</h2>
+      <div class="game-grid">
+        <ol class="steps">
+          <li>Each team gets one envelope of puzzle pieces.</li>
+          <li>On the whistle, put the nativity picture together on the floor.</li>
+          <li>Finished? Shout your team cheer!</li>
+          <li>Bonus: name 3 people or animals in the picture.</li>
+        </ol>
+        <div class="side">
+          <div class="box"><h4>You need</h4><ul><li>4 printed nativity pictures (A4 or A3)</li><li>Each cut into 8 big pieces</li><li>4 envelopes</li></ul></div>
+          <div class="box age"><h4>When to use it</h4><p>A game finishes early, or the room needs to calm down.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gift Exchange: how it works -->
+  <section class="slide" aria-label="Gift Exchange: how it works">
+    <div class="wrap">
+      <p class="eyebrow"><span>Gift Exchange</span><span class="pill">10 min</span><span class="pill">Everyone</span></p>
+      <h2>The Left-Right Gift Exchange</h2>
+      <div class="game-grid">
+        <ol class="steps">
+          <li>Sit in your circle, holding the gift you brought.</li>
+          <li>Listen carefully to the Christmas story.</li>
+          <li>Hear <span class="L">LEFT</span>? Pass your gift to the left. Hear <span class="R">RIGHT</span>? Pass it to the right.</li>
+          <li>Keep passing until the story ends.</li>
+          <li>The gift in your hands at the end is yours! Open together on the count of 3.</li>
+        </ol>
+        <div class="side">
+          <div class="box"><h4>Circles</h4><ul><li>4 circles of about 12 kids</li><li>2 circles for ages 4–7</li><li>2 circles for ages 8–11</li><li>One leader sits in each circle</li></ul></div>
+          <div class="box age"><h4>Before we start</h4><p>Every child holds one gift. Leaders give a spare gift to anyone who forgot theirs.</p></div>
+          <div class="box age"><h4>Got your own gift back?</h4><p>Swap with the person next to you.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gift Exchange: story part 1 -->
+  <section class="slide" aria-label="Left-Right story, part 1">
+    <div class="wrap">
+      <div class="story-head">
+        <p class="eyebrow">The Left-Right Christmas Story · Part 1</p>
+        <div class="legend"><span><span class="L">LEFT</span> pass left</span><span><span class="R">RIGHT</span> pass right</span></div>
+      </div>
+      <div class="story">
+        <p>Long ago, Mary and Joseph <span class="L">LEFT</span> Nazareth and travelled to Bethlehem. The road was long, and Mary was <span class="R">RIGHT</span> about one thing: she was very tired!</p>
+        <p>When they arrived, every inn was full. “Is there any room <span class="L">LEFT</span>?” Joseph asked. The innkeeper said, “Not <span class="R">RIGHT</span> now, but there’s a stable out back.”</p>
+        <p>So <span class="R">RIGHT</span> there, among the animals, baby Jesus was born. Mary wrapped Him in cloths and laid Him <span class="R">RIGHT</span> in a manger.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gift Exchange: story part 2 -->
+  <section class="slide" aria-label="Left-Right story, part 2">
+    <div class="wrap">
+      <div class="story-head">
+        <p class="eyebrow">The Left-Right Christmas Story · Part 2</p>
+        <div class="legend"><span><span class="L">LEFT</span> pass left</span><span><span class="R">RIGHT</span> pass right</span></div>
+      </div>
+      <div class="story">
+        <p>Out in the fields, shepherds were watching their sheep. Suddenly an angel appeared <span class="R">RIGHT</span> in front of them! “Don’t be afraid! A Saviour has been born!” The shepherds <span class="L">LEFT</span> their sheep and ran <span class="R">RIGHT</span> to Bethlehem. They found Jesus, just like the angel said.</p>
+        <p>Later, wise men followed a bright star. They didn’t turn <span class="L">LEFT</span>, and they didn’t turn <span class="R">RIGHT</span>. They followed it all the way to Jesus and gave Him gifts.</p>
+        <p>Jesus is God’s gift to us, the best gift there is. And the gift you’re holding <span class="R">RIGHT</span> now? It’s yours to keep. Merry Christmas!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="slide close-slide" aria-label="Closing">
+    <div class="wrap">
+      <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#f4c24f" points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></svg>
+      <p class="eyebrow">Everyone say it together</p>
+      <div class="repeat">
+        <span>God loves me.</span>
+        <span>Jesus came for me.</span>
+        <span>Jesus is the greatest gift!</span>
+      </div>
+      <p class="muted">Merry Christmas! Everyone come together for a group photo.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bar" aria-label="Slide controls">
+  <button class="nav" id="prev" type="button" aria-label="Previous slide">← Back</button>
+  <div class="dots" id="dots"></div>
+  <span class="count" id="count" aria-live="polite">1 / 11</span>
+  <button class="nav" id="next" type="button" aria-label="Next slide">Next →</button>
+</nav>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsEl = document.getElementById('dots');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var count = document.getElementById('count');
+  var current = 0;
+
+  slides.forEach(function (s, i) {
+    var d = document.createElement('button');
+    d.className = 'dot'; d.type = 'button'; d.id = 'dot-' + i;
+    d.setAttribute('aria-label', 'Go to slide ' + (i + 1) + ': ' + s.getAttribute('aria-label'));
+    d.addEventListener('click', function () { go(i); });
+    dotsEl.appendChild(d);
+  });
+
+  function go(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, j) {
+      var on = j === current;
+      s.classList.toggle('is-active', on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if (on) s.scrollTop = 0;
+    });
+    Array.prototype.forEach.call(dotsEl.children, function (d, j) {
+      d.setAttribute('aria-current', j === current ? 'true' : 'false');
+    });
+    count.textContent = (current + 1) + ' / ' + slides.length;
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    try { sessionStorage.setItem('gg-slide', String(current)); } catch (e) {}
+  }
+
+  prev.addEventListener('click', function () { go(current - 1); });
+  next.addEventListener('click', function () { go(current + 1); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); go(current + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); go(current - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  var sx = null, sy = null;
+  document.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(current + (dx < 0 ? 1 : -1));
+    sx = sy = null;
+  }, { passive: true });
+
+  var start = 0;
+  try { start = parseInt(sessionStorage.getItem('gg-slide') || '0', 10) || 0; } catch (e) {}
+  go(start);
+})();
+</script>
+
+</body>
+</html>
