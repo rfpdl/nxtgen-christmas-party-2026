@@ -1,0 +1,968 @@
+<title>The Greatest Gift</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: full-screen slide deck, "night over Bethlehem" — deep night sky, one gold star as the accent, team colours as semantic markers. Single dark world by choice. */
+:root {
+  color-scheme: dark;
+  --night: #0e1930;
+  --night-2: #16264a;
+  --night-3: #1f3360;
+  --ink: #f5f0e3;
+  --muted: #a8b3cc;
+  --gold: #f4c24f;
+  --gold-soft: rgba(244, 194, 79, .14);
+  --line: rgba(168, 179, 204, .22);
+
+  --team-stars: #f4c24f;
+  --team-angels: #5aa9f0;
+  --team-bells: #e8584f;
+  --team-trees: #43b072;
+  --team-shepherds: #eef2f7;
+
+  --f-display: "Fredoka", "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --f-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --t-hero: clamp(2.6rem, 9vmin, 6.5rem);
+  --t-h: clamp(1.9rem, 6vmin, 4.2rem);
+  --t-sub: clamp(1.15rem, 3vmin, 2rem);
+  --t-body: clamp(1rem, 2.5vmin, 1.6rem);
+  --t-small: clamp(.85rem, 1.9vmin, 1.15rem);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  background: var(--night);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: var(--t-body);
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+/* Sky: a few soft star specks layered on a night gradient */
+.sky {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1px 1px at 28% 62%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 47% 12%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1px 1px at 66% 40%, rgba(255,255,255,.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 83% 22%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1px 1px at 91% 70%, rgba(255,255,255,.45), transparent 60%),
+    radial-gradient(1px 1px at 7% 84%, rgba(255,255,255,.4), transparent 60%),
+    radial-gradient(1.5px 1.5px at 55% 88%, rgba(255,255,255,.35), transparent 60%),
+    radial-gradient(ellipse at 65% 105%, rgba(96,128,200,.28), transparent 55%),
+    linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
+}
+
+.deck { position: relative; z-index: 1; height: 100%; }
+
+.slide {
+  position: absolute; inset: 0;
+  overflow-y: auto;
+  padding-block: calc(clamp(34px, 6vmin, 52px) + 32px + env(safe-area-inset-top, 0px)) calc(84px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; justify-content: center;
+  visibility: hidden; opacity: 0;
+  transition: opacity .35s ease, visibility 0s linear .35s;
+}
+.slide.is-active { visibility: visible; opacity: 1; transition: opacity .35s ease; }
+
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; display: flex; flex-direction: column; gap: clamp(14px, 3vmin, 32px); }
+
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; margin: 0; text-wrap: balance; line-height: 1.08; }
+h1 { font-size: var(--t-hero); }
+h2 { font-size: var(--t-h); }
+h3 { font-size: var(--t-sub); font-weight: 500; }
+p { margin: 0; }
+
+.eyebrow {
+  font-family: var(--f-body); font-weight: 800; font-size: var(--t-small);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+  display: flex; flex-wrap: wrap; gap: .4em 1em; align-items: center;
+}
+.eyebrow .pill {
+  border: 1.5px solid var(--gold); border-radius: 999px; padding: .15em .75em;
+  letter-spacing: .06em;
+}
+.muted { color: var(--muted); }
+
+/* ---------- Title slide ---------- */
+.title-slide .wrap { align-items: center; text-align: center; gap: clamp(12px, 2.5vmin, 26px); }
+.star {
+  width: clamp(70px, 16vmin, 150px); height: auto;
+  filter: drop-shadow(0 0 28px rgba(244,194,79,.55));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slide.is-active .star { animation: twinkle 3.2s ease-in-out infinite; }
+  @keyframes twinkle { 50% { transform: scale(1.06) rotate(4deg); filter: drop-shadow(0 0 40px rgba(244,194,79,.8)); } }
+}
+.title-slide h1 span { color: var(--gold); }
+.title-meta {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .5em 1.4em;
+  font-size: var(--t-sub); font-weight: 700; color: var(--muted);
+}
+.verse {
+  font-size: var(--t-body); color: var(--ink); max-width: 38ch;
+  border-top: 1px solid var(--line); padding-top: 1em; font-style: italic;
+}
+.verse cite { display: block; font-style: normal; font-weight: 800; color: var(--gold); font-size: var(--t-small); letter-spacing: .08em; margin-top: .4em; }
+
+/* ---------- Program ---------- */
+.program { display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--line); }
+.program > div {
+  padding: clamp(6px, 1.25vmin, 12px) clamp(8px, 1.6vmin, 18px);
+  border-bottom: 1px solid var(--line);
+}
+.program .time { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.program .what { display: flex; flex-wrap: wrap; gap: .2em 1em; align-items: baseline; }
+.program .what b { font-family: var(--f-display); font-weight: 500; font-size: 1.08em; }
+.program .what small { color: var(--muted); font-size: var(--t-small); }
+.program .hl { background: var(--gold-soft); }
+.program .hl.time { color: var(--gold); }
+.program .opt b::after { content: "optional"; font-family: var(--f-body); font-size: .62em; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--night); background: var(--muted); border-radius: 999px; padding: .1em .6em; margin-left: .6em; vertical-align: middle; }
+
+/* ---------- Teams ---------- */
+.teams { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 2vmin, 20px); }
+.team {
+  background: var(--night-3); border-radius: 18px;
+  padding: clamp(14px, 2.6vmin, 26px) clamp(12px, 2vmin, 20px);
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: .5em;
+  border-top: 6px solid var(--c);
+}
+.team .badge {
+  width: clamp(44px, 9vmin, 84px); aspect-ratio: 1; border-radius: 50%;
+  background: var(--c); display: grid; place-items: center;
+}
+.team .badge svg { width: 58%; height: 58%; }
+.team h3 { font-weight: 600; }
+.team .colour { font-size: var(--t-small); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.team .cheer { font-family: var(--f-display); font-weight: 500; color: var(--c); font-size: 1.05em; line-height: 1.2; }
+.note { font-size: var(--t-small); color: var(--muted); text-align: center; }
+
+/* ---------- Rules & points ---------- */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 4vmin, 48px); align-items: start; }
+.rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .7em; }
+.rules li { display: flex; gap: .7em; align-items: baseline; }
+.rules li::before { content: ""; flex: none; width: .55em; height: .55em; background: var(--gold); transform: rotate(45deg) translateY(-.1em); }
+.podium { display: flex; align-items: flex-end; gap: clamp(6px, 1.4vmin, 14px); height: clamp(150px, 30vmin, 280px); }
+.podium div {
+  flex: 1; background: var(--night-3); border-radius: 10px 10px 0 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding-top: .5em; gap: .1em; border-top: 4px solid var(--gold);
+}
+.podium .pts { font-family: var(--f-display); font-weight: 700; font-size: var(--t-h); color: var(--gold); line-height: 1; font-variant-numeric: tabular-nums; }
+.podium .place { font-size: var(--t-small); font-weight: 800; color: var(--muted); }
+.signals { display: flex; flex-direction: column; gap: .5em; margin-top: 1em; }
+.signals div { display: flex; gap: .8em; align-items: baseline; }
+.signals b { color: var(--gold); min-width: 7.5em; }
+
+/* ---------- Game slides ---------- */
+.game-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(18px, 4vmin, 48px); align-items: start; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: .75em; }
+.steps li { counter-increment: s; position: relative; padding-left: 2.5em; }
+.steps li::before {
+  content: counter(s); font-family: var(--f-display); font-weight: 600;
+  width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center;
+  background: var(--gold); color: var(--night); font-size: .9em; position: absolute; left: 0; top: -.05em;
+}
+.side { display: flex; flex-direction: column; gap: clamp(12px, 2.4vmin, 22px); }
+.box { background: var(--night-3); border-radius: 16px; padding: clamp(12px, 2.2vmin, 22px); display: flex; flex-direction: column; gap: .45em; }
+.box h4 { margin: 0; font-size: var(--t-small); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.box ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: .25em; }
+.box p, .box li { font-size: calc(var(--t-body) * .9); }
+.box.age h4 { color: var(--team-angels); }
+
+/* Icebreaker tiles */
+.actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 2vmin, 20px); }
+.action { background: var(--night-3); border-radius: 18px; padding: clamp(12px, 2.4vmin, 24px); display: flex; flex-direction: column; gap: .2em; }
+.action b { font-family: var(--f-display); font-weight: 600; font-size: var(--t-sub); color: var(--gold); }
+
+/* chips */
+.chips { display: flex; flex-wrap: wrap; gap: .5em; }
+.chip { border: 1.5px solid var(--line); border-radius: 999px; padding: .3em .9em; font-weight: 700; font-size: calc(var(--t-body) * .9); }
+
+.callout {
+  border-left: 4px solid var(--gold); padding: .4em 0 .4em 1em;
+  font-family: var(--f-display); font-weight: 500; font-size: var(--t-sub);
+}
+
+/* Left-Right story */
+.story { display: flex; flex-direction: column; gap: .85em; max-width: 62ch; font-size: calc(var(--t-body) * 1.06); line-height: 1.55; }
+.L, .R { font-family: var(--f-display); font-weight: 700; letter-spacing: .04em; padding: 0 .3em; border-radius: 6px; color: var(--night); white-space: nowrap; }
+.L { background: var(--team-angels); }
+.R { background: var(--team-bells); }
+.story-head { display: flex; flex-wrap: wrap; gap: .6em 1.5em; align-items: baseline; justify-content: space-between; }
+.legend { display: flex; flex-wrap: wrap; gap: .6em 1.2em; font-size: var(--t-small); font-weight: 700; color: var(--muted); }
+
+/* Closing */
+.close-slide .wrap { align-items: center; text-align: center; }
+.repeat { display: flex; flex-direction: column; gap: .15em; font-family: var(--f-display); font-weight: 600; font-size: var(--t-h); line-height: 1.12; }
+.repeat span:last-child { color: var(--gold); }
+
+/* ---------- Bethlehem scene ---------- */
+.sky-star {
+  position: fixed; z-index: 1; pointer-events: none;
+  left: 50vw; top: 20vh; width: 120px;
+  transform: translate(-50%, -50%);
+  transition: left 1.3s cubic-bezier(.6,0,.3,1), top 1.3s cubic-bezier(.6,0,.3,1), width 1.3s cubic-bezier(.6,0,.3,1);
+}
+.sky-star svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 28px rgba(244,194,79,.6)); }
+.beam {
+  position: fixed; z-index: 1; pointer-events: none;
+  left: 90vw; top: 10vh; height: 60vh; width: 140px;
+  transform: translateX(-50%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(255,244,205,.55), rgba(244,194,79,.18) 60%, rgba(244,194,79,.12) 82%, rgba(244,194,79,0));
+  opacity: 0; transition: opacity .4s ease;
+}
+.beam.on { opacity: 1; transition: opacity 1.1s ease 1s; }
+.no-anim .sky-star, .no-anim .beam { transition: none !important; }
+.star-anchor { visibility: hidden; }
+.angel {
+  position: fixed; z-index: 1; pointer-events: none;
+  transform: translate(-50%, -50%);
+  opacity: .3; filter: drop-shadow(0 0 16px rgba(245,240,227,.5));
+  transition: left 1.8s cubic-bezier(.5,0,.3,1), top 1.8s cubic-bezier(.5,0,.3,1), width 1.8s cubic-bezier(.5,0,.3,1), opacity 1.8s ease;
+}
+.angel svg { display: block; width: 100%; height: auto; }
+.angel.a1 { left: calc(3vw + clamp(28px, 5vmin, 60px)); top: calc(8vh + clamp(33px, 6vmin, 70px)); width: clamp(56px, 10vmin, 120px); }
+.angel.a2 { left: calc(11vw + clamp(20px, 3.5vmin, 42px)); top: calc(3vh + clamp(23px, 4vmin, 49px)); width: clamp(40px, 7vmin, 84px); opacity: .22; }
+.angel.dancing, .angel.a2.dancing { opacity: .6; }
+.no-anim .angel { transition: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .sky-star svg { animation: skyTwinkle 3.6s ease-in-out infinite; }
+  @keyframes skyTwinkle { 50% { transform: scale(1.07) rotate(4deg); filter: drop-shadow(0 0 44px rgba(244,194,79,.9)); } }
+  .angel svg { animation: hover 6s ease-in-out infinite; }
+  .angel.a2 svg { animation-duration: 7s; animation-delay: -2s; }
+  .angel.dancing svg { animation: orbit 5s linear infinite; }
+  .angel.a2.dancing svg { animation-duration: 5s; animation-delay: -2.5s; }
+  @keyframes hover { 50% { transform: translateY(-10px); } }
+  @keyframes orbit {
+    0%    { transform: translate(72px, 0) rotate(8deg); }
+    12.5% { transform: translate(51px, -20px) rotate(4deg) translateY(-6px); }
+    25%   { transform: translate(0, -28px) rotate(0deg); }
+    37.5% { transform: translate(-51px, -20px) rotate(-4deg) translateY(-6px); }
+    50%   { transform: translate(-72px, 0) rotate(-8deg); }
+    62.5% { transform: translate(-51px, 20px) rotate(-4deg) translateY(-6px); }
+    75%   { transform: translate(0, 28px) rotate(0deg); }
+    87.5% { transform: translate(51px, 20px) rotate(4deg) translateY(-6px); }
+    100%  { transform: translate(72px, 0) rotate(8deg); }
+  }
+  .town .barn-light { animation: flicker 4s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-star, .beam, .beam.on { transition: none; }
+}
+.town {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none;
+  width: 100%; height: clamp(130px, 28vh, 300px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .town .win { animation: flicker 5s ease-in-out infinite; }
+  .town .win:nth-child(3n) { animation-delay: -1.7s; }
+  .town .win:nth-child(4n) { animation-delay: -3.1s; }
+  @keyframes flicker { 50% { opacity: .55; } }
+}
+@media (max-width: 600px) {
+  .town { height: 20vh; }
+  .angel.a2 { display: none; }
+}
+
+/* ---------- Header ---------- */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 5; pointer-events: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-block: calc(12px + env(safe-area-inset-top, 0px)) 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.topbar > * { pointer-events: auto; }
+.logo { display: block; height: clamp(34px, 6vmin, 52px); width: auto; border-radius: 2px; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
+
+/* ---------- Controls ---------- */
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; gap: 12px;
+  background: none;
+}
+.dots { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.dot {
+  width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: var(--line);
+}
+.dot[aria-current="true"] { background: var(--gold); transform: scale(1.3); }
+.nav {
+  font: 700 15px/1 var(--f-body); color: var(--ink); background: var(--night-3);
+  border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums;
+}
+.nav:hover { border-color: var(--gold); }
+.nav:disabled { opacity: .35; cursor: default; }
+.count { font-weight: 800; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: center; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 860px) {
+  .teams { grid-template-columns: repeat(2, 1fr); }
+  .game-grid, .two-col { grid-template-columns: 1fr; }
+  .actions { grid-template-columns: repeat(2, 1fr); }
+  .slide { justify-content: flex-start; }
+}
+@media (max-width: 480px) {
+  .dots { display: none; }
+  .bar { justify-content: space-between; }
+  .program { grid-template-columns: 1fr; }
+  .program .time { border-bottom: 0; padding-bottom: 0; }
+  .program .hl.time { background: var(--gold-soft); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.is-active { transition: none; }
+}
+</style>
+
+<div class="sky" aria-hidden="true"></div>
+
+<!-- Light from the star down to the stable -->
+<div class="beam" id="beam" aria-hidden="true"></div>
+
+<!-- Angels -->
+<div class="angel a1" id="angel1" aria-hidden="true"><svg viewBox="0 0 120 140">
+  <ellipse cx="60" cy="14" rx="15" ry="4.5" fill="none" stroke="#f4c24f" stroke-width="3"/>
+  <path fill="#f5f0e3" d="M54 46 Q14 26 6 78 Q30 64 54 66Z"/>
+  <path fill="#f5f0e3" d="M66 46 Q106 26 114 78 Q90 64 66 66Z"/>
+  <polygon fill="#f5f0e3" points="60,38 86,132 34,132"/>
+  <circle cx="60" cy="30" r="10" fill="#f5f0e3"/>
+</svg></div>
+<div class="angel a2" id="angel2" aria-hidden="true"><svg viewBox="0 0 120 140">
+  <g transform="translate(120 0) scale(-1 1)">
+    <ellipse cx="60" cy="14" rx="15" ry="4.5" fill="none" stroke="#f4c24f" stroke-width="3"/>
+    <path fill="#f5f0e3" d="M54 46 Q14 26 6 78 Q30 64 54 66Z"/>
+    <path fill="#f5f0e3" d="M66 46 Q106 26 114 78 Q90 64 66 66Z"/>
+    <polygon fill="#f5f0e3" points="60,38 86,132 34,132"/>
+    <circle cx="60" cy="30" r="10" fill="#f5f0e3"/>
+  </g>
+</svg></div>
+
+
+<!-- Bethlehem at night: hills, town, palms, shepherds and sheep -->
+<svg class="town" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <g id="palm" fill="none" stroke="#0f1d3a" stroke-linecap="round">
+      <path d="M0 0 Q-4 -32 4 -64" stroke-width="6"/>
+      <path d="M4 -64 Q-20 -78 -40 -64" stroke-width="7"/>
+      <path d="M4 -64 Q-14 -86 -30 -90" stroke-width="7"/>
+      <path d="M4 -64 Q8 -90 24 -94" stroke-width="7"/>
+      <path d="M4 -64 Q30 -80 46 -64" stroke-width="7"/>
+      <path d="M4 -64 Q26 -66 38 -50" stroke-width="6"/>
+    </g>
+    <g id="shepherd" fill="#0a1428">
+      <polygon points="-12,2 12,2 7,-44 -7,-44"/>
+      <polygon points="-10,-46 10,-46 8,-58 -8,-58"/>
+      <circle cx="0" cy="-54" r="7.5"/>
+      <path d="M17 2 L17 -64 Q17 -76 8 -73" fill="none" stroke="#0a1428" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M6 -36 L17 -42" stroke="#0a1428" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="sheep" fill="#0a1428">
+      <ellipse cx="0" cy="-11" rx="15" ry="9.5"/>
+      <ellipse cx="14" cy="-15" rx="5.5" ry="4.5"/>
+      <rect x="-9" y="-4" width="3" height="8"/>
+      <rect x="6" y="-4" width="3" height="8"/>
+    </g>
+  </defs>
+
+  <path fill="#1b2e5a" d="M0 190 Q180 140 380 170 Q560 195 760 160 Q980 120 1200 150 Q1420 178 1600 140 V300 H0Z"/>
+
+  <path fill="#0f1d3a" d="M480 300 L500 236 Q700 206 950 212 Q1200 220 1380 240 L1600 252 V300Z"/>
+  <g fill="#0f1d3a">
+    <rect x="640" y="190" width="60" height="50"/>
+    <rect x="695" y="170" width="45" height="70"/>
+    <rect x="735" y="198" width="70" height="42"/>
+    <rect x="800" y="160" width="40" height="80"/>
+    <polygon points="800,160 820,138 840,160"/>
+    <rect x="835" y="185" width="80" height="55"/>
+    <path d="M847 186 A28 28 0 0 1 903 186Z"/>
+    <rect x="910" y="200" width="55" height="40"/>
+    <rect x="960" y="178" width="50" height="62"/>
+    <rect x="1005" y="195" width="70" height="45"/>
+    <rect x="1070" y="170" width="45" height="70"/>
+    <path d="M1070 171 A22.5 22.5 0 0 1 1115 171Z"/>
+    <rect x="1110" y="200" width="60" height="40"/>
+    <rect x="1165" y="188" width="50" height="52"/>
+    <rect x="1210" y="205" width="60" height="35"/>
+  </g>
+  <g fill="#f4c24f">
+    <rect class="win" x="662" y="206" width="7" height="10"/>
+    <rect class="win" x="708" y="184" width="7" height="10"/>
+    <rect class="win" x="758" y="212" width="7" height="10" opacity=".7"/>
+    <rect class="win" x="816" y="174" width="7" height="11"/>
+    <rect class="win" x="816" y="200" width="7" height="10" opacity=".6"/>
+    <rect class="win" x="858" y="206" width="7" height="10"/>
+    <rect class="win" x="888" y="206" width="7" height="10" opacity=".75"/>
+    <rect class="win" x="932" y="214" width="7" height="10"/>
+    <rect class="win" x="980" y="192" width="7" height="10" opacity=".8"/>
+    <rect class="win" x="1032" y="210" width="7" height="10"/>
+    <rect class="win" x="1086" y="186" width="7" height="10" opacity=".7"/>
+    <rect class="win" x="1132" y="214" width="7" height="10"/>
+    <rect class="win" x="1182" y="202" width="7" height="10" opacity=".65"/>
+    <rect class="win" x="1234" y="216" width="7" height="10"/>
+  </g>
+  <use href="#palm" transform="translate(600 240)"/>
+  <use href="#palm" transform="translate(1300 242) scale(-0.85 0.85)"/>
+  <use href="#palm" transform="translate(1340 246) scale(0.7)"/>
+
+  <g id="barn">
+    <defs>
+      <radialGradient id="stableLight" cx=".5" cy=".85" r=".8"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#f4c24f"/><stop offset="1" stop-color="#d99a2b"/></radialGradient>
+      <radialGradient id="babyGlow"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="1435" cy="244" rx="105" ry="26" fill="#f4c24f" opacity=".16"/>
+    <rect x="1478" y="212" width="36" height="38" fill="#0f1d3a"/>
+    <polygon points="1474,216 1518,204 1518,216" fill="#0f1d3a"/>
+    <rect x="1378" y="194" width="104" height="56" fill="#0f1d3a"/>
+    <polygon points="1364,198 1430,150 1496,198" fill="#0f1d3a"/>
+    <rect class="barn-light" x="1392" y="204" width="76" height="42" fill="url(#stableLight)"/>
+    <g fill="#0f1d3a">
+      <!-- Joseph, standing with his staff -->
+      <polygon points="1400,246 1416,246 1413,222 1403,222"/>
+      <circle cx="1408" cy="217.5" r="4.6"/>
+      <polygon points="1403,215 1413,215 1414,224 1402,224"/>
+      <rect x="1418" y="212" width="2" height="34"/>
+      <!-- Manger -->
+      <polygon points="1421,239 1441,239 1438,244 1424,244"/>
+      <rect x="1424" y="243" width="2" height="3"/>
+      <rect x="1436" y="243" width="2" height="3"/>
+      <!-- Mary, kneeling by the manger -->
+      <path d="M1446 246 L1462 246 Q1462 236 1456 233 L1454 227 Q1453 221 1449 222 Q1445 224 1447 230 L1448 236 Q1445 240 1446 246Z"/>
+      <circle cx="1451" cy="221" r="4.2"/>
+      <path d="M1446 221 Q1451 213 1456 221 L1457 230 L1453 228Z"/>
+    </g>
+    <!-- Baby Jesus -->
+    <circle cx="1431" cy="236.5" r="8" fill="url(#babyGlow)"/>
+    <ellipse cx="1431" cy="237.5" rx="6" ry="2.6" fill="#fffbea"/>
+    <circle cx="1436" cy="236.4" r="1.9" fill="#fffbea"/>
+    <circle id="barnPeak" cx="1430" cy="150" r="1" fill="none"/>
+    <circle id="barnBase" cx="1430" cy="262" r="1" fill="none"/>
+  </g>
+
+  <path fill="#0a1428" d="M0 300 V215 Q140 170 330 185 Q470 196 600 240 Q660 262 700 300Z"/>
+  <circle id="angelSpot1" cx="205" cy="62" r="1" fill="none"/>
+  <circle id="angelSpot2" cx="330" cy="40" r="1" fill="none"/>
+  <use href="#shepherd" transform="translate(222 184)"/>
+  <use href="#shepherd" transform="translate(292 188) scale(0.88)"/>
+  <use href="#sheep" transform="translate(120 196)"/>
+  <use href="#sheep" transform="translate(160 190) scale(0.85)"/>
+  <use href="#sheep" transform="translate(360 192) scale(0.8)"/>
+  <use href="#sheep" transform="translate(412 198) scale(0.9)"/>
+</svg>
+
+<header class="topbar">
+  <img class="logo" src="data:image/png;base64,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" alt="Nxtgen">
+  <button class="nav" id="music" type="button" aria-pressed="false" title="Background music (M)">♪ Music off</button>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- 1. Title -->
+  <section class="slide title-slide is-active" aria-label="Title">
+    <div class="wrap">
+      <svg class="star star-anchor" id="starAnchor" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#f4c24f" points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></svg>
+      <p class="eyebrow">Nxtgen Christmas Celebration</p>
+      <h1>Jesus, <span>the Greatest Gift!</span></h1>
+      <div class="title-meta"><span>Saturday, 12 December</span><span>1:00 – 3:00 pm</span><span>Ages 4 – 12</span></div>
+      <p class="verse">“For God so loved the world that he gave his one and only Son.”<cite>John 3:16</cite></p>
+    </div>
+  </section>
+
+  <!-- 2. Program -->
+  <section class="slide" aria-label="Program">
+    <div class="wrap">
+      <p class="eyebrow">Today’s program</p>
+      <div class="program">
+        <div class="time">1:00</div><div class="what"><b>Presentation practice</b></div>
+        <div class="time">1:25</div><div class="what"><b>Praise &amp; worship</b><small>2 songs</small></div>
+        <div class="time">1:32</div><div class="what"><b>The Greatest Gift</b><small>Story, gift box &amp; prayer</small></div>
+        <div class="time">1:47</div><div class="what"><b>Welcome &amp; teams</b><small>Form 4 teams, then team cheers</small></div>
+        <div class="time hl">1:57</div><div class="what hl"><b>Christmas games</b><small>Each LifeShaper leads their team’s games</small></div>
+        <div class="time">2:40</div><div class="what"><b>Gift Exchange</b><small>Left-Right Christmas story</small></div>
+        <div class="time">2:50</div><div class="what"><b>Group photo</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Teams -->
+  <section class="slide" aria-label="Teams">
+    <div class="wrap">
+      <p class="eyebrow">Find your team</p>
+      <h2>Four teams, one big cheer each</h2>
+      <div class="teams">
+        <div class="team" style="--c: var(--team-stars)">
+          <div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#0e1930" points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></svg></div>
+          <h3>Stars</h3><span class="colour">Yellow</span><span class="cheer">“Shine for Jesus!”</span>
+        </div>
+        <div class="team" style="--c: var(--team-angels)">
+          <div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="22" rx="22" ry="8" fill="none" stroke="#0e1930" stroke-width="7"/><polygon fill="#0e1930" points="50,36 80,92 20,92"/></svg></div>
+          <h3>Angels</h3><span class="colour">Blue</span><span class="cheer">“Glory to God!”</span>
+        </div>
+        <div class="team" style="--c: var(--team-bells)">
+          <div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#0e1930" d="M50 10c-18 0-26 16-26 34v20L14 78h72L76 64V44c0-18-8-34-26-34z"/><circle cx="50" cy="86" r="8" fill="#0e1930"/></svg></div>
+          <h3>Bells</h3><span class="colour">Red</span><span class="cheer">“Ring the good news!”</span>
+        </div>
+        <div class="team" style="--c: var(--team-trees)">
+          <div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#0e1930" points="50,6 78,46 64,46 86,78 14,78 36,46 22,46"/><rect x="43" y="78" width="14" height="14" fill="#0e1930"/></svg></div>
+          <h3>Christmas Trees</h3><span class="colour">Green</span><span class="cheer">“Grow in God’s love!”</span>
+        </div>
+      </div>
+      <p class="note">About 12–13 kids per team, big and small mixed together, with one LifeShaper each.</p>
+    </div>
+  </section>
+
+  <!-- 4. Rules & points -->
+  <section class="slide" aria-label="Game rules">
+    <div class="wrap">
+      <p class="eyebrow">Before we play</p>
+      <div class="two-col">
+        <div class="side">
+          <h2>Game rules</h2>
+          <ul class="rules">
+            <li>Walk, don’t run.</li>
+            <li>Listen to your LifeShaper.</li>
+            <li>Big kids help the little ones.</li>
+            <li>Cheer for every team!</li>
+          </ul>
+          <div class="signals">
+            <div><b>Whistle</b><span>Start or stop</span></div>
+            <div><b>Hand up</b><span>Everyone quiet</span></div>
+          </div>
+        </div>
+        <div class="side">
+          <h2>How games work</h2>
+          <ul class="rules">
+            <li>Your LifeShaper will tell your team which game you’re playing.</li>
+            <li>No points and no losers. Just play, have fun and cheer each other on!</li>
+            <li>Everyone gets a reward at the end!</li>
+          </ul>
+          <div class="box"><h4>For LifeShapers</h4><p>The games on the next slides are sample ideas for inspiration. Use them, change them or bring your own.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Snowball Spoon Relay -->
+  <section class="slide" aria-label="Game 1: Snowball Spoon Relay">
+    <div class="wrap">
+      <p class="eyebrow"><span>Sample game 1</span><span class="pill">8–12 min</span><span class="pill">Team relay</span></p>
+      <h2>Snowball Spoon Relay</h2>
+      <div class="game-grid">
+        <ol class="steps">
+          <li>Line up behind your team’s tape.</li>
+          <li>On the whistle, put a snowball on the spoon and <b>walk</b> to your bowl.</li>
+          <li>Drop it in, walk back, and pass the spoon to the next player.</li>
+          <li>Dropped it? Pick it up and keep going from that spot.</li>
+          <li>After 4 minutes, the whistle blows. Count your snowballs together and cheer!</li>
+        </ol>
+        <div class="side">
+          <div class="box"><h4>You need</h4><ul><li>4 big spoons, 4 bowls</li><li>60+ cotton balls</li><li>Tape for start lines</li><li>Bowls about 4–5 m away</li></ul></div>
+          <div class="box age"><h4>Ages 4–6</h4><p>Carry the snowball in your hand, or walk with a big buddy.</p></div>
+          <div class="box age"><h4>Two rounds</h4><p>Round 1 is practice. Round 2 is for real!</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Build the Christmas Tree -->
+  <section class="slide" aria-label="Game 2: Star Pass">
+    <div class="wrap">
+      <p class="eyebrow"><span>Sample game 2</span><span class="pill">8–12 min</span><span class="pill">Team relay</span></p>
+      <h2>Star Pass: Over &amp; Under</h2>
+      <div class="game-grid">
+        <ol class="steps">
+          <li>Each team stands in one straight line, all facing the front.</li>
+          <li>The first player holds the star. On the whistle, pass it <b>over</b> your head.</li>
+          <li>The next player passes it <b>under</b> their legs. Keep going: over, under, over, under…</li>
+          <li>The last player walks the star to the front of the line and starts again.</li>
+          <li>When the first player is back at the front, the whole team sits down and shouts its cheer!</li>
+        </ol>
+        <div class="side">
+          <div class="box"><h4>You need</h4><ul><li>4 paper stars (or any soft ball)</li><li>That’s it!</li></ul></div>
+          <div class="box age"><h4>Ages 4–6</h4><p>Can pass it to the side instead. Big kids stand next to the little ones to help.</p></div>
+          <div class="box age"><h4>Rounds</h4><p>Play 3 rounds. In round 3, everyone passes it <b>under</b> only!</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Freeze Dance -->
+  <section class="slide" aria-label="Game 3: Christmas Freeze Dance">
+    <div class="wrap">
+      <p class="eyebrow"><span>Sample game 3</span><span class="pill">5–8 min</span><span class="pill">Everyone</span></p>
+      <h2>Christmas Freeze Dance</h2>
+      <div class="game-grid">
+        <ol class="steps">
+          <li>Music on: dance in your own space.</li>
+          <li>Music off: <b>FREEZE</b> in the pose that’s called out!</li>
+          <li>Moved? No problem. Do a funny forfeit and jump back in.</li>
+          <li>Nobody sits out. Play 5–6 rounds.</li>
+        </ol>
+        <div class="side">
+          <div class="box"><h4>Freeze like a…</h4>
+            <div class="chips"><span class="chip">Angel</span><span class="chip">Sheep</span><span class="chip">Snowman</span><span class="chip">Star</span><span class="chip">Shepherd looking at the star</span><span class="chip">Wise man with a gift</span></div>
+          </div>
+          <div class="box age"><h4>Funny forfeits</h4><p>3 sheep “BAA”s · Spin like an ornament · Jingle like a bell</p></div>
+          <div class="box age"><h4>Make it harder</h4><p>Hold each freeze pose for a count of 5!</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Backup: Nativity Puzzle -->
+  <section class="slide" aria-label="Backup game: Nativity Puzzle">
+    <div class="wrap">
+      <p class="eyebrow"><span>Sample backup game</span><span class="pill">5–8 min</span><span class="pill">Quiet &amp; seated</span></p>
+      <h2>Nativity Puzzle</h2>
+      <div class="game-grid">
+        <ol class="steps">
+          <li>Each team gets one envelope of puzzle pieces.</li>
+          <li>On the whistle, put the nativity picture together on the floor.</li>
+          <li>Finished? Shout your team cheer!</li>
+          <li>Bonus: name 3 people or animals in the picture.</li>
+        </ol>
+        <div class="side">
+          <div class="box"><h4>You need</h4><ul><li>4 printed nativity pictures (A4 or A3)</li><li>Each cut into 8 big pieces</li><li>4 envelopes</li></ul></div>
+          <div class="box age"><h4>When to use it</h4><p>A game finishes early, or the room needs to calm down.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gift Exchange: how it works -->
+  <section class="slide" aria-label="Gift Exchange: how it works">
+    <div class="wrap">
+      <p class="eyebrow"><span>Gift Exchange</span><span class="pill">10 min</span><span class="pill">Everyone</span></p>
+      <h2>The Left-Right Gift Exchange</h2>
+      <div class="game-grid">
+        <ol class="steps">
+          <li>Sit in your circle, holding the gift you brought.</li>
+          <li>Listen carefully to the Christmas story.</li>
+          <li>Hear <span class="L">LEFT</span>? Pass your gift to the left. Hear <span class="R">RIGHT</span>? Pass it to the right.</li>
+          <li>Keep passing until the story ends.</li>
+          <li>The gift in your hands at the end is yours! Open together on the count of 3.</li>
+        </ol>
+        <div class="side">
+          <div class="box"><h4>Circles</h4><ul><li>4 circles of about 12 kids</li><li>2 circles for ages 4–7</li><li>2 circles for ages 8–12</li><li>One LifeShaper sits in each circle</li></ul></div>
+          <div class="box age"><h4>Before we start</h4><p>Every child holds one gift. LifeShapers give a spare gift to anyone who forgot theirs.</p></div>
+          <div class="box age"><h4>Got your own gift back?</h4><p>Swap with the person next to you.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gift Exchange: story part 1 -->
+  <section class="slide" aria-label="Left-Right story, part 1">
+    <div class="wrap">
+      <div class="story-head">
+        <p class="eyebrow">The Left-Right Christmas Story · Part 1</p>
+        <div class="legend"><span><span class="L">LEFT</span> pass left</span><span><span class="R">RIGHT</span> pass right</span></div>
+      </div>
+      <div class="story">
+        <p>Long ago, Mary and Joseph <span class="L">LEFT</span> Nazareth and travelled to Bethlehem. The road was long, and Mary was <span class="R">RIGHT</span> about one thing: she was very tired!</p>
+        <p>When they arrived, every inn was full. “Is there any room <span class="L">LEFT</span>?” Joseph asked. The innkeeper said, “Not <span class="R">RIGHT</span> now, but there’s a stable out back.”</p>
+        <p>So <span class="R">RIGHT</span> there, among the animals, baby Jesus was born. Mary wrapped Him in cloths and laid Him <span class="R">RIGHT</span> in a manger.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gift Exchange: story part 2 -->
+  <section class="slide" aria-label="Left-Right story, part 2">
+    <div class="wrap">
+      <div class="story-head">
+        <p class="eyebrow">The Left-Right Christmas Story · Part 2</p>
+        <div class="legend"><span><span class="L">LEFT</span> pass left</span><span><span class="R">RIGHT</span> pass right</span></div>
+      </div>
+      <div class="story">
+        <p>Out in the fields, shepherds were watching their sheep. Suddenly an angel appeared <span class="R">RIGHT</span> in front of them! “Don’t be afraid! A Saviour has been born!” The shepherds <span class="L">LEFT</span> their sheep and ran <span class="R">RIGHT</span> to Bethlehem. They found Jesus, just like the angel said.</p>
+        <p>Later, wise men followed a bright star. They didn’t turn <span class="L">LEFT</span>, and they didn’t turn <span class="R">RIGHT</span>. They followed it all the way to Jesus and gave Him gifts.</p>
+        <p>Jesus is God’s gift to us, the best gift there is. And the gift you’re holding <span class="R">RIGHT</span> now? It’s yours to keep. Merry Christmas!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="slide close-slide" aria-label="Closing">
+    <div class="wrap">
+      <p class="eyebrow">Everyone say it together</p>
+      <div class="repeat">
+        <span>God loves me.</span>
+        <span>Jesus came for me.</span>
+        <span>Jesus is the greatest gift!</span>
+      </div>
+      <p class="muted">Merry Christmas! Everyone come together for a group photo.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- The star: sits above the title on slide 1, then travels to shine over the stable -->
+<div class="sky-star" id="skyStar" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon fill="#f4c24f" points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></svg></div>
+
+<nav class="bar" aria-label="Slide controls">
+  <button class="nav" id="prev" type="button" aria-label="Previous slide">← Back</button>
+  <div class="dots" id="dots"></div>
+  <span class="count" id="count" aria-live="polite">1 / 11</span>
+  <button class="nav" id="next" type="button" aria-label="Next slide">Next →</button>
+</nav>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsEl = document.getElementById('dots');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var count = document.getElementById('count');
+  var current = 0;
+
+  slides.forEach(function (s, i) {
+    var d = document.createElement('button');
+    d.className = 'dot'; d.type = 'button'; d.id = 'dot-' + i;
+    d.setAttribute('aria-label', 'Go to slide ' + (i + 1) + ': ' + s.getAttribute('aria-label'));
+    d.addEventListener('click', function () { go(i); });
+    dotsEl.appendChild(d);
+  });
+
+  function go(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, j) {
+      var on = j === current;
+      s.classList.toggle('is-active', on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if (on) s.scrollTop = 0;
+    });
+    Array.prototype.forEach.call(dotsEl.children, function (d, j) {
+      d.setAttribute('aria-current', j === current ? 'true' : 'false');
+    });
+    count.textContent = (current + 1) + ' / ' + slides.length;
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    try { sessionStorage.setItem('gg-slide', String(current)); } catch (e) {}
+    placeStar();
+  }
+
+  var star = document.getElementById('skyStar');
+  var beam = document.getElementById('beam');
+  var anchor = document.getElementById('starAnchor');
+  var peak = document.getElementById('barnPeak');
+  var base = document.getElementById('barnBase');
+  var angels = [document.getElementById('angel1'), document.getElementById('angel2')];
+  var spots = [document.getElementById('angelSpot1'), document.getElementById('angelSpot2')];
+
+  function placeStar() {
+    if (!star) return;
+    var vw = window.innerWidth, vh = window.innerHeight, vmin = Math.min(vw, vh);
+    if (current === 0) {
+      angels.forEach(function (a, i) {
+        var s = spots[i].getBoundingClientRect();
+        var half = a.getBoundingClientRect().width / 2 || 40;
+        a.style.width = '';
+        a.style.left = Math.max(half + 8, s.left) + 'px';
+        a.style.top = s.top + 'px';
+        a.classList.remove('dancing');
+      });
+      var r = anchor.getBoundingClientRect();
+      star.style.left = (r.left + r.width / 2) + 'px';
+      star.style.top = (r.top + r.height / 2) + 'px';
+      star.style.width = r.width + 'px';
+      beam.classList.remove('on');
+      return;
+    }
+    var p = peak.getBoundingClientRect();
+    var bx = Math.min(vw - 36, Math.max(36, p.left + p.width / 2));
+    var size = Math.max(46, Math.min(96, vmin * 0.09));
+    var sy = Math.max(size * 0.6 + 78, vh * 0.15);
+    star.style.left = bx + 'px';
+    star.style.top = sy + 'px';
+    star.style.width = size + 'px';
+    beam.style.left = bx + 'px';
+    beam.style.top = sy + 'px';
+    beam.style.height = Math.max(0, base.getBoundingClientRect().top - sy) + 'px';
+    beam.style.width = Math.max(80, Math.min(180, vmin * 0.16)) + 'px';
+    beam.classList.add('on');
+
+    var aw = Math.max(34, Math.min(64, vmin * 0.06));
+    var ay = p.top - aw * 1.4 - 10;
+    angels.forEach(function (a, i) {
+      a.style.left = bx + 'px';
+      a.style.top = ay + 'px';
+      a.style.width = (i === 0 ? aw : aw * 0.8) + 'px';
+      a.classList.add('dancing');
+    });
+  }
+
+  function snapStar() {
+    document.body.classList.add('no-anim');
+    placeStar();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.remove('no-anim'); }); });
+  }
+  window.addEventListener('resize', snapStar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(snapStar);
+
+  prev.addEventListener('click', function () { go(current - 1); });
+  next.addEventListener('click', function () { go(current + 1); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); go(current + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); go(current - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  var sx = null, sy = null;
+  document.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(current + (dx < 0 ? 1 : -1));
+    sx = sy = null;
+  }, { passive: true });
+
+  var start = 0;
+  try { start = parseInt(sessionStorage.getItem('gg-slide') || '0', 10) || 0; } catch (e) {}
+  document.body.classList.add('no-anim');
+  go(start);
+  snapStar();
+
+  /* ---------- Joy to the World: soft piano, on repeat ---------- */
+  var musicBtn = document.getElementById('music');
+  var ctx = null, master = null, loopTimer = null, playing = false;
+  var wantMusic = true;
+  try { wantMusic = localStorage.getItem('gg-music') !== 'off'; } catch (e) {}
+
+  // [midi note, beats]. Melody: Lowell Mason, 1839 (public domain).
+  var TUNE = [
+    [74,1],[73,.75],[71,.25],[69,1.5],[67,.5],[66,1],[64,1],[62,1.5],
+    [69,.5],[71,1.5],[71,.5],[73,1.5],[73,.5],[74,2],
+    [74,.5],[74,.5],[73,.5],[71,.5],[69,.75],[67,.25],[66,1],
+    [74,.5],[74,.5],[73,.5],[71,.5],[69,.75],[67,.25],[66,1],
+    [66,.5],[66,.5],[66,.5],[66,.5],[66,.25],[67,.25],[69,1.5],[67,.25],[66,.25],
+    [64,.5],[64,.5],[64,.5],[64,.25],[66,.25],[67,1.5],[66,.25],[64,.25],
+    [62,.5],[74,1],[71,.75],[69,.25],[67,.5],[66,.75],[67,.25],[66,1],[64,1],[62,2]
+  ];
+  var BEAT = 0.78;   // seconds per beat, a gentle pace
+  var REST = 2;      // beats of silence before it repeats
+  var BASS = { 2: 50, 6: 50, 9: 50, 7: 43, 11: 43, 4: 45, 1: 45 }; // D, G or A chord root
+
+  function freq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+  function setupAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ctx = new AC();
+    master = ctx.createGain();
+    master.gain.value = 0;
+    var tone = ctx.createBiquadFilter();
+    tone.type = 'lowpass'; tone.frequency.value = 2600;
+    var verb = ctx.createConvolver();
+    var len = Math.floor(ctx.sampleRate * 2.4), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var d = ir.getChannelData(ch);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    }
+    verb.buffer = ir;
+    var wet = ctx.createGain(); wet.gain.value = 0.32;
+    tone.connect(master); tone.connect(verb); verb.connect(wet); wet.connect(master);
+    master.connect(ctx.destination);
+    master.input = tone;
+    return true;
+  }
+
+  function pianoNote(m, t, vel, len) {
+    var f = freq(m);
+    var env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t);
+    env.gain.exponentialRampToValueAtTime(vel, t + 0.006);
+    env.gain.exponentialRampToValueAtTime(vel * 0.35, t + 0.25);
+    env.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    env.connect(master.input);
+    [[1, 'triangle', 1], [2, 'sine', 0.35], [3, 'sine', 0.12]].forEach(function (h) {
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.type = h[1]; o.frequency.value = f * h[0];
+      g.gain.value = h[2];
+      o.connect(g); g.connect(env);
+      o.start(t); o.stop(t + len + 0.05);
+    });
+  }
+
+  function playTune(start) {
+    var t = start, beat = 0;
+    TUNE.forEach(function (n) {
+      pianoNote(n[0], t, 0.5, Math.max(1.2, n[1] * BEAT * 2));
+      if (Math.abs(beat - Math.round(beat)) < 0.001 && Math.round(beat) % 2 === 0) {
+        var root = BASS[n[0] % 12];
+        pianoNote(root, t, 0.22, 2.4);
+        pianoNote(root + 7, t + 0.02, 0.14, 2.2);
+      }
+      t += n[1] * BEAT; beat += n[1];
+    });
+    var next = t + REST * BEAT;
+    loopTimer = setTimeout(function () { if (playing) playTune(next); }, Math.max(0, (next - ctx.currentTime - 1.5) * 1000));
+  }
+
+  function startMusic() {
+    if (playing) return;
+    if (!ctx && !setupAudio()) return;
+    playing = true;
+    ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(0.16, ctx.currentTime + 2);
+    playTune(ctx.currentTime + 0.3);
+    updateMusicBtn();
+  }
+
+  function stopMusic() {
+    if (!playing) return;
+    playing = false;
+    clearTimeout(loopTimer);
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.6);
+    var old = ctx; ctx = null;
+    setTimeout(function () { old.close(); }, 800);
+    updateMusicBtn();
+  }
+
+  function updateMusicBtn() {
+    musicBtn.textContent = playing ? '♪ Music on' : '♪ Music off';
+    musicBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  }
+
+  function toggleMusic() {
+    wantMusic = !playing;
+    try { localStorage.setItem('gg-music', wantMusic ? 'on' : 'off'); } catch (e) {}
+    if (wantMusic) startMusic(); else stopMusic();
+  }
+
+  musicBtn.addEventListener('click', function (e) { e.stopPropagation(); toggleMusic(); });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey && !e.altKey) toggleMusic();
+  });
+
+  // Browsers only allow sound after the first tap, click or key press.
+  function firstGesture(e) {
+    if (e && e.target === musicBtn) return;
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.removeEventListener(ev, firstGesture, true); });
+    if (wantMusic) startMusic();
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, firstGesture, true); });
+})();
+</script>
