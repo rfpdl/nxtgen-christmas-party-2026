@@ -59,7 +59,7 @@ body {
     radial-gradient(1px 1px at 91% 70%, rgba(255,255,255,.45), transparent 60%),
     radial-gradient(1px 1px at 7% 84%, rgba(255,255,255,.4), transparent 60%),
     radial-gradient(1.5px 1.5px at 55% 88%, rgba(255,255,255,.35), transparent 60%),
-    radial-gradient(ellipse at 80% -10%, rgba(244,194,79,.16), transparent 55%),
+    radial-gradient(ellipse at 65% 105%, rgba(96,128,200,.28), transparent 55%),
     linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
 }
 
@@ -209,6 +209,21 @@ p { margin: 0; }
 .repeat { display: flex; flex-direction: column; gap: .15em; font-family: var(--f-display); font-weight: 600; font-size: var(--t-h); line-height: 1.12; }
 .repeat span:last-child { color: var(--gold); }
 
+/* ---------- Bethlehem scene ---------- */
+.town {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none;
+  width: 100%; height: clamp(130px, 28vh, 300px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .town .win { animation: flicker 5s ease-in-out infinite; }
+  .town .win:nth-child(3n) { animation-delay: -1.7s; }
+  .town .win:nth-child(4n) { animation-delay: -3.1s; }
+  @keyframes flicker { 50% { opacity: .55; } }
+}
+@media (max-width: 600px) {
+  .town { height: 20vh; }
+}
+
 /* ---------- Controls ---------- */
 .bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
@@ -216,7 +231,7 @@ p { margin: 0; }
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: flex; align-items: center; gap: 12px;
-  background: linear-gradient(180deg, transparent, rgba(14,25,48,.92) 40%);
+  background: none;
 }
 .dots { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .dot {
@@ -257,13 +272,89 @@ body { margin: 0; }
 <body>
 <div class="sky" aria-hidden="true"></div>
 
+
+<!-- Bethlehem at night: hills, town, palms, shepherds and sheep -->
+<svg class="town" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <g id="palm" fill="none" stroke="#0f1d3a" stroke-linecap="round">
+      <path d="M0 0 Q-4 -32 4 -64" stroke-width="6"/>
+      <path d="M4 -64 Q-20 -78 -40 -64" stroke-width="7"/>
+      <path d="M4 -64 Q-14 -86 -30 -90" stroke-width="7"/>
+      <path d="M4 -64 Q8 -90 24 -94" stroke-width="7"/>
+      <path d="M4 -64 Q30 -80 46 -64" stroke-width="7"/>
+      <path d="M4 -64 Q26 -66 38 -50" stroke-width="6"/>
+    </g>
+    <g id="shepherd" fill="#0a1428">
+      <polygon points="-12,2 12,2 7,-44 -7,-44"/>
+      <polygon points="-10,-46 10,-46 8,-58 -8,-58"/>
+      <circle cx="0" cy="-54" r="7.5"/>
+      <path d="M17 2 L17 -64 Q17 -76 8 -73" fill="none" stroke="#0a1428" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M6 -36 L17 -42" stroke="#0a1428" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="sheep" fill="#0a1428">
+      <ellipse cx="0" cy="-11" rx="15" ry="9.5"/>
+      <ellipse cx="14" cy="-15" rx="5.5" ry="4.5"/>
+      <rect x="-9" y="-4" width="3" height="8"/>
+      <rect x="6" y="-4" width="3" height="8"/>
+    </g>
+  </defs>
+
+  <path fill="#1b2e5a" d="M0 190 Q180 140 380 170 Q560 195 760 160 Q980 120 1200 150 Q1420 178 1600 140 V300 H0Z"/>
+
+  <path fill="#0f1d3a" d="M480 300 L500 236 Q700 206 950 212 Q1200 220 1380 240 L1600 252 V300Z"/>
+  <g fill="#0f1d3a">
+    <rect x="640" y="190" width="60" height="50"/>
+    <rect x="695" y="170" width="45" height="70"/>
+    <rect x="735" y="198" width="70" height="42"/>
+    <rect x="800" y="160" width="40" height="80"/>
+    <polygon points="800,160 820,138 840,160"/>
+    <rect x="835" y="185" width="80" height="55"/>
+    <path d="M847 186 A28 28 0 0 1 903 186Z"/>
+    <rect x="910" y="200" width="55" height="40"/>
+    <rect x="960" y="178" width="50" height="62"/>
+    <rect x="1005" y="195" width="70" height="45"/>
+    <rect x="1070" y="170" width="45" height="70"/>
+    <path d="M1070 171 A22.5 22.5 0 0 1 1115 171Z"/>
+    <rect x="1110" y="200" width="60" height="40"/>
+    <rect x="1165" y="188" width="50" height="52"/>
+    <rect x="1210" y="205" width="60" height="35"/>
+  </g>
+  <g fill="#f4c24f">
+    <rect class="win" x="662" y="206" width="7" height="10"/>
+    <rect class="win" x="708" y="184" width="7" height="10"/>
+    <rect class="win" x="758" y="212" width="7" height="10" opacity=".7"/>
+    <rect class="win" x="816" y="174" width="7" height="11"/>
+    <rect class="win" x="816" y="200" width="7" height="10" opacity=".6"/>
+    <rect class="win" x="858" y="206" width="7" height="10"/>
+    <rect class="win" x="888" y="206" width="7" height="10" opacity=".75"/>
+    <rect class="win" x="932" y="214" width="7" height="10"/>
+    <rect class="win" x="980" y="192" width="7" height="10" opacity=".8"/>
+    <rect class="win" x="1032" y="210" width="7" height="10"/>
+    <rect class="win" x="1086" y="186" width="7" height="10" opacity=".7"/>
+    <rect class="win" x="1132" y="214" width="7" height="10"/>
+    <rect class="win" x="1182" y="202" width="7" height="10" opacity=".65"/>
+    <rect class="win" x="1234" y="216" width="7" height="10"/>
+  </g>
+  <use href="#palm" transform="translate(600 240)"/>
+  <use href="#palm" transform="translate(1300 242) scale(-0.85 0.85)"/>
+  <use href="#palm" transform="translate(1340 246) scale(0.7)"/>
+
+  <path fill="#0a1428" d="M0 300 V215 Q140 170 330 185 Q470 196 600 240 Q660 262 700 300Z"/>
+  <use href="#shepherd" transform="translate(222 184)"/>
+  <use href="#shepherd" transform="translate(292 188) scale(0.88)"/>
+  <use href="#sheep" transform="translate(120 196)"/>
+  <use href="#sheep" transform="translate(160 190) scale(0.85)"/>
+  <use href="#sheep" transform="translate(360 192) scale(0.8)"/>
+  <use href="#sheep" transform="translate(412 198) scale(0.9)"/>
+</svg>
+
 <main class="deck" id="deck">
 
   <!-- 1. Title -->
   <section class="slide title-slide is-active" aria-label="Title">
     <div class="wrap">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#f4c24f" points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></svg>
-      <p class="eyebrow">Kids Church Christmas Celebration</p>
+      <p class="eyebrow">Nxtgen Christmas Celebration</p>
       <h1>Jesus, <span>the Greatest Gift!</span></h1>
       <div class="title-meta"><span>Saturday, 12 December</span><span>1:00 – 3:00 pm</span><span>Ages 4 – 11</span></div>
       <p class="verse">“For God so loved the world that he gave his one and only Son.”<cite>John 3:16</cite></p>
@@ -279,7 +370,7 @@ body { margin: 0; }
         <div class="time">1:25</div><div class="what"><b>Praise &amp; worship</b><small>2 songs</small></div>
         <div class="time">1:32</div><div class="what"><b>Welcome &amp; teams</b><small>Form 4 teams, then team cheers</small></div>
         <div class="time">1:42</div><div class="what"><b>The Greatest Gift</b><small>Story, gift box &amp; prayer</small></div>
-        <div class="time hl">1:57</div><div class="what hl"><b>Christmas games</b><small>Snowball Relay · Star Pass · Freeze Dance</small></div>
+        <div class="time hl">1:57</div><div class="what hl"><b>Christmas games</b><small>Each LifeShaper leads their team’s games</small></div>
         <div class="time">2:40</div><div class="what"><b>Gift Exchange</b><small>Left-Right Christmas story</small></div>
         <div class="time">2:50</div><div class="what"><b>Group photo</b></div>
       </div>
@@ -309,12 +400,12 @@ body { margin: 0; }
           <h3>Christmas Trees</h3><span class="colour">Green</span><span class="cheer">“Grow in God’s love!”</span>
         </div>
       </div>
-      <p class="note">About 12–13 kids per team, big and small mixed together, with one adult leader each.</p>
+      <p class="note">About 12–13 kids per team, big and small mixed together, with one LifeShaper each.</p>
     </div>
   </section>
 
   <!-- 4. Rules & points -->
-  <section class="slide" aria-label="Game rules and points">
+  <section class="slide" aria-label="Game rules">
     <div class="wrap">
       <p class="eyebrow">Before we play</p>
       <div class="two-col">
@@ -322,7 +413,7 @@ body { margin: 0; }
           <h2>Game rules</h2>
           <ul class="rules">
             <li>Walk, don’t run.</li>
-            <li>Listen to your team leader.</li>
+            <li>Listen to your LifeShaper.</li>
             <li>Big kids help the little ones.</li>
             <li>Cheer for every team!</li>
           </ul>
@@ -332,14 +423,13 @@ body { margin: 0; }
           </div>
         </div>
         <div class="side">
-          <h2>Points</h2>
-          <div class="podium" aria-label="1st place 4 points, 2nd 3, 3rd 2, 4th 1">
-            <div style="height:100%"><span class="pts">4</span><span class="place">1st</span></div>
-            <div style="height:78%"><span class="pts">3</span><span class="place">2nd</span></div>
-            <div style="height:56%"><span class="pts">2</span><span class="place">3rd</span></div>
-            <div style="height:34%"><span class="pts">1</span><span class="place">4th</span></div>
-          </div>
-          <p class="muted">Every team scores in every game. Most points at the end wins a prize.</p>
+          <h2>How games work</h2>
+          <ul class="rules">
+            <li>Your LifeShaper will tell your team which game you’re playing.</li>
+            <li>No points and no losers. Just play, have fun and cheer each other on!</li>
+            <li>Everyone gets a reward at the end!</li>
+          </ul>
+          <div class="box"><h4>For LifeShapers</h4><p>The games on the next slides are sample ideas for inspiration. Use them, change them or bring your own.</p></div>
         </div>
       </div>
     </div>
@@ -348,7 +438,7 @@ body { margin: 0; }
   <!-- 6. Snowball Spoon Relay -->
   <section class="slide" aria-label="Game 1: Snowball Spoon Relay">
     <div class="wrap">
-      <p class="eyebrow"><span>Game 1</span><span class="pill">8–12 min</span><span class="pill">Team relay</span></p>
+      <p class="eyebrow"><span>Sample game 1</span><span class="pill">8–12 min</span><span class="pill">Team relay</span></p>
       <h2>Snowball Spoon Relay</h2>
       <div class="game-grid">
         <ol class="steps">
@@ -356,12 +446,12 @@ body { margin: 0; }
           <li>On the whistle, put a snowball on the spoon and <b>walk</b> to your bowl.</li>
           <li>Drop it in, walk back, and pass the spoon to the next player.</li>
           <li>Dropped it? Pick it up and keep going from that spot.</li>
-          <li>After 4 minutes, the whistle blows. Most snowballs in the bowl wins!</li>
+          <li>After 4 minutes, the whistle blows. Count your snowballs together and cheer!</li>
         </ol>
         <div class="side">
           <div class="box"><h4>You need</h4><ul><li>4 big spoons, 4 bowls</li><li>60+ cotton balls</li><li>Tape for start lines</li><li>Bowls about 4–5 m away</li></ul></div>
           <div class="box age"><h4>Ages 4–6</h4><p>Carry the snowball in your hand, or walk with a big buddy.</p></div>
-          <div class="box age"><h4>Round 2</h4><p>Round 1 is practice. Round 2 counts for points.</p></div>
+          <div class="box age"><h4>Two rounds</h4><p>Round 1 is practice. Round 2 is for real!</p></div>
         </div>
       </div>
     </div>
@@ -370,7 +460,7 @@ body { margin: 0; }
   <!-- 7. Build the Christmas Tree -->
   <section class="slide" aria-label="Game 2: Star Pass">
     <div class="wrap">
-      <p class="eyebrow"><span>Game 2</span><span class="pill">8–12 min</span><span class="pill">Team relay</span></p>
+      <p class="eyebrow"><span>Sample game 2</span><span class="pill">8–12 min</span><span class="pill">Team relay</span></p>
       <h2>Star Pass: Over &amp; Under</h2>
       <div class="game-grid">
         <ol class="steps">
@@ -378,7 +468,7 @@ body { margin: 0; }
           <li>The first player holds the star. On the whistle, pass it <b>over</b> your head.</li>
           <li>The next player passes it <b>under</b> their legs. Keep going: over, under, over, under…</li>
           <li>The last player walks the star to the front of the line and starts again.</li>
-          <li>When the first player is back at the front, the whole team sits down and shouts its cheer. First team sitting wins!</li>
+          <li>When the first player is back at the front, the whole team sits down and shouts its cheer!</li>
         </ol>
         <div class="side">
           <div class="box"><h4>You need</h4><ul><li>4 paper stars (or any soft ball)</li><li>That’s it!</li></ul></div>
@@ -392,7 +482,7 @@ body { margin: 0; }
   <!-- 8. Freeze Dance -->
   <section class="slide" aria-label="Game 3: Christmas Freeze Dance">
     <div class="wrap">
-      <p class="eyebrow"><span>Game 3</span><span class="pill">5–8 min</span><span class="pill">Everyone</span></p>
+      <p class="eyebrow"><span>Sample game 3</span><span class="pill">5–8 min</span><span class="pill">Everyone</span></p>
       <h2>Christmas Freeze Dance</h2>
       <div class="game-grid">
         <ol class="steps">
@@ -406,7 +496,7 @@ body { margin: 0; }
             <div class="chips"><span class="chip">Angel</span><span class="chip">Sheep</span><span class="chip">Snowman</span><span class="chip">Star</span><span class="chip">Shepherd looking at the star</span><span class="chip">Wise man with a gift</span></div>
           </div>
           <div class="box age"><h4>Funny forfeits</h4><p>3 sheep “BAA”s · Spin like an ornament · Jingle like a bell</p></div>
-          <div class="box age"><h4>Points</h4><p>Leaders watch another team. Best-frozen team each round gets +1.</p></div>
+          <div class="box age"><h4>Make it harder</h4><p>Hold each freeze pose for a count of 5!</p></div>
         </div>
       </div>
     </div>
@@ -415,7 +505,7 @@ body { margin: 0; }
   <!-- 10. Backup: Nativity Puzzle -->
   <section class="slide" aria-label="Backup game: Nativity Puzzle">
     <div class="wrap">
-      <p class="eyebrow"><span>Backup game · only if needed</span><span class="pill">5–8 min</span><span class="pill">Quiet &amp; seated</span></p>
+      <p class="eyebrow"><span>Sample backup game</span><span class="pill">5–8 min</span><span class="pill">Quiet &amp; seated</span></p>
       <h2>Nativity Puzzle</h2>
       <div class="game-grid">
         <ol class="steps">
@@ -446,8 +536,8 @@ body { margin: 0; }
           <li>The gift in your hands at the end is yours! Open together on the count of 3.</li>
         </ol>
         <div class="side">
-          <div class="box"><h4>Circles</h4><ul><li>4 circles of about 12 kids</li><li>2 circles for ages 4–7</li><li>2 circles for ages 8–11</li><li>One leader sits in each circle</li></ul></div>
-          <div class="box age"><h4>Before we start</h4><p>Every child holds one gift. Leaders give a spare gift to anyone who forgot theirs.</p></div>
+          <div class="box"><h4>Circles</h4><ul><li>4 circles of about 12 kids</li><li>2 circles for ages 4–7</li><li>2 circles for ages 8–11</li><li>One LifeShaper sits in each circle</li></ul></div>
+          <div class="box age"><h4>Before we start</h4><p>Every child holds one gift. LifeShapers give a spare gift to anyone who forgot theirs.</p></div>
           <div class="box age"><h4>Got your own gift back?</h4><p>Swap with the person next to you.</p></div>
         </div>
       </div>
