@@ -235,7 +235,9 @@ p { margin: 0; }
 .close-slide .wrap { align-items: center; text-align: center; }
 .repeat { display: flex; flex-direction: column; gap: .15em; font-family: var(--f-display); font-weight: 600; font-size: var(--t-h); line-height: 1.12; }
 .repeat > span:last-child { color: var(--gold); }
-.repeat .step > span { display: block; padding-bottom: .15em; }
+.big-q.ask { font-size: var(--t-h); max-width: 24ch; }
+.because { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: var(--t-h); line-height: 1.2; color: var(--ink); text-wrap: balance; }
+.answer { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: var(--t-hero); line-height: 1.15; color: var(--gold); text-wrap: balance; }
 
 /* ---------- Bethlehem scene ---------- */
 .sky-star {
@@ -562,10 +564,17 @@ body { margin: 0; }
   <!-- Lesson: what we learned -->
   <section class="slide close-slide" aria-label="Lesson takeaway">
     <div class="wrap">
-      <div class="repeat">
-        <span class="step"><span>God loves me.</span><span>Jesus came for me.</span></span>
-        <span>Jesus is the greatest gift!</span>
-      </div>
+      <h2 class="big-q ask">What is the <span>best gift</span> you have ever received?</h2>
+      <p class="step answer">Jesus is the greatest gift!</p>
+      <p class="step because">Jesus came for me because He loves me.</p>
+    </div>
+  </section>
+
+  <!-- Lesson: response -->
+  <section class="slide close-slide" aria-label="Lesson response">
+    <div class="wrap">
+      <h2 class="big-q ask">Now that you know Jesus loves you, what will you do about it <span>this Christmas</span>?</h2>
+      <p class="step answer">Share Jesus with the people I know!</p>
     </div>
   </section>
 
