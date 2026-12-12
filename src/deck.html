@@ -202,6 +202,22 @@ p { margin: 0; }
 .story-head { display: flex; flex-wrap: wrap; gap: .6em 1.5em; align-items: baseline; justify-content: space-between; }
 .legend { display: flex; flex-wrap: wrap; gap: .6em 1.2em; font-size: var(--t-small); font-weight: 700; color: var(--muted); }
 
+/* Lesson video */
+.video-slide .wrap { align-items: center; text-align: center; gap: clamp(10px, 2vmin, 20px); }
+.video-frame { width: min(100%, calc((100vh - 360px) * 16 / 9)); min-width: min(100%, 320px); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+.video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-slide .note a { color: var(--gold); font-weight: 800; }
+
+/* Lesson: The Greatest Gift */
+.lesson .wrap { max-width: 980px; margin-inline: 0 auto; }
+.lesson .tell { font-size: calc(var(--t-body) * 1.25); line-height: 1.5; max-width: 40ch; margin: 0; }
+.lesson .tell b { color: var(--gold); font-weight: 800; }
+.verse { margin: 0; padding: .7em 1em; max-width: 46ch; border-left: 4px solid var(--gold); background: color-mix(in srgb, var(--night-2) 80%, transparent); border-radius: 0 12px 12px 0; }
+.verse p { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: calc(var(--t-body) * 1.15); line-height: 1.35; }
+.verse cite { display: block; margin-top: .45em; font-style: normal; font-size: var(--t-small); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.lesson .pray { font-size: var(--t-body); color: var(--muted); max-width: 52ch; margin: 0; }
+.lesson .pray b { color: var(--ink); }
+
 /* Closing */
 .close-slide .wrap { align-items: center; text-align: center; }
 .repeat { display: flex; flex-direction: column; gap: .15em; font-family: var(--f-display); font-weight: 600; font-size: var(--t-h); line-height: 1.12; }
@@ -316,6 +332,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 860px) {
+  .dots { display: none; }
   .teams { grid-template-columns: repeat(2, 1fr); }
   .game-grid, .two-col { grid-template-columns: 1fr; }
   .actions { grid-template-columns: repeat(2, 1fr); }
@@ -481,7 +498,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
       <svg class="star star-anchor" id="starAnchor" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#f4c24f" points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></svg>
       <p class="eyebrow">Nxtgen Christmas Celebration</p>
       <h1>Jesus, <span>the Greatest Gift!</span></h1>
-      <div class="title-meta"><span>Saturday, 12 December</span><span>1:00 – 3:00 pm</span><span>Ages 4 – 12</span></div>
+      <div class="title-meta"><span>Saturday, 12 December</span><span>1:00 – 3:00 pm</span></div>
       <p class="verse">“For God so loved the world that he gave his one and only Son.”<cite>John 3:16</cite></p>
     </div>
   </section>
@@ -493,12 +510,87 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
       <div class="program">
         <div class="time">1:00</div><div class="what"><b>Presentation practice</b></div>
         <div class="time">1:25</div><div class="what"><b>Praise &amp; worship</b><small>2 songs</small></div>
-        <div class="time">1:32</div><div class="what"><b>The Greatest Gift</b><small>Story, gift box &amp; prayer</small></div>
+        <div class="time">1:32</div><div class="what"><b>The Greatest Gift</b><small>Video, Bible story &amp; prayer</small></div>
         <div class="time">1:47</div><div class="what"><b>Welcome &amp; teams</b><small>Form 4 teams, then team cheers</small></div>
         <div class="time hl">1:57</div><div class="what hl"><b>Christmas games</b><small>Each LifeShaper leads their team’s games</small></div>
         <div class="time">2:40</div><div class="what"><b>Gift Exchange</b><small>Left-Right Christmas story</small></div>
         <div class="time">2:50</div><div class="what"><b>Group photo</b></div>
       </div>
+    </div>
+  </section>
+
+  <!-- Lesson video -->
+  <section class="slide video-slide" aria-label="Video: The Story of Christmas">
+    <div class="wrap">
+      <p class="eyebrow">Watch together</p>
+      <h2>The Story of Christmas</h2>
+      <div class="video-frame"><iframe data-src="https://www.youtube-nocookie.com/embed/bxuObnjeUP4?rel=0&amp;playsinline=1" title="Hey-O! Stories of the Bible: The Story of Christmas" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <p class="note">7 minutes · Video by Saddleback Kids · <a href="https://www.youtube.com/watch?v=bxuObnjeUP4" target="_blank" rel="noopener">Open on YouTube</a></p>
+    </div>
+  </section>
+
+  <!-- Lesson: The Greatest Gift -->
+  <section class="slide lesson" aria-label="Lesson 1: God makes a promise">
+    <div class="wrap">
+      <p class="eyebrow">The Greatest Gift · 1 of 7</p>
+      <h2>God makes a promise</h2>
+      <p class="tell">Long before Jesus was born, God promised to send a special baby who would be <b>King forever</b>.</p>
+      <blockquote class="verse"><p>“For to us a child is born, to us a son is given… and he will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.”</p><cite>Isaiah 9:6</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="slide lesson" aria-label="Lesson 2: An angel visits Mary">
+    <div class="wrap">
+      <p class="eyebrow">The Greatest Gift · 2 of 7</p>
+      <h2>An angel visits Mary</h2>
+      <p class="tell">The angel Gabriel came to a young woman named Mary with amazing news: she would have <b>God’s own Son</b>.</p>
+      <blockquote class="verse"><p>“Do not be afraid, Mary… You will conceive and give birth to a son, and you are to call him Jesus.”</p><cite>Luke 1:30–31</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="slide lesson" aria-label="Lesson 3: Joseph’s dream">
+    <div class="wrap">
+      <p class="eyebrow">The Greatest Gift · 3 of 7</p>
+      <h2>Joseph’s dream</h2>
+      <p class="tell">An angel told Joseph in a dream to take care of Mary and the baby. The baby would be called <b>Immanuel: God with us</b>.</p>
+      <blockquote class="verse"><p>“She will give birth to a son, and you are to give him the name Jesus, because he will save his people from their sins.”</p><cite>Matthew 1:21</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="slide lesson" aria-label="Lesson 4: No room in Bethlehem">
+    <div class="wrap">
+      <p class="eyebrow">The Greatest Gift · 4 of 7</p>
+      <h2>No room in Bethlehem</h2>
+      <p class="tell">Mary and Joseph travelled to Bethlehem. Every room was full, so Jesus was born where the animals slept and laid in a <b>manger</b>.</p>
+      <blockquote class="verse"><p>“She wrapped him in cloths and placed him in a manger, because there was no guest room available for them.”</p><cite>Luke 2:7</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="slide lesson" aria-label="Lesson 5: Angels and shepherds">
+    <div class="wrap">
+      <p class="eyebrow">The Greatest Gift · 5 of 7</p>
+      <h2>Angels and shepherds</h2>
+      <p class="tell">That night, shepherds were watching their sheep. Angels filled the sky with <b>the best news ever</b>! The shepherds ran to find Jesus.</p>
+      <blockquote class="verse"><p>“I bring you good news that will cause great joy for all the people. Today in the town of David a Savior has been born to you; he is the Messiah, the Lord.”</p><cite>Luke 2:10–11</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="slide lesson" aria-label="Lesson 6: The star and the wise men">
+    <div class="wrap">
+      <p class="eyebrow">The Greatest Gift · 6 of 7</p>
+      <h2>The star and the wise men</h2>
+      <p class="tell">Wise men followed a bright star all the way to Jesus. They <b>worshipped Him</b> and gave Him gifts of gold, frankincense and myrrh.</p>
+      <blockquote class="verse"><p>“When they saw the star, they were overjoyed… they bowed down and worshiped him. Then they opened their treasures and presented him with gifts.”</p><cite>Matthew 2:10–11</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="slide lesson" aria-label="Lesson 7: The greatest gift">
+    <div class="wrap">
+      <p class="eyebrow">The Greatest Gift · 7 of 7</p>
+      <h2>God gave us the greatest gift</h2>
+      <p class="tell">The wise men brought gifts to Jesus. But God gave the first and best gift of all: <b>Jesus Himself</b>, because He loves us so much.</p>
+      <blockquote class="verse"><p>“For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.”</p><cite>John 3:16</cite></blockquote>
+      <p class="pray"><b>Let’s pray:</b> Thank you, God, for loving us and giving us Jesus, the greatest gift. Amen.</p>
     </div>
   </section>
 
@@ -554,94 +646,6 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
             <li><span><b>Level 4 kids (ages 10–12) are team leads.</b> They help their LifeShaper and the little ones.</span></li>
             <li>Everyone gets a reward at the end!</li>
           </ul>
-          <div class="box"><h4>For LifeShapers</h4><p>The games on the next slides are sample ideas for inspiration. Use them, change them or bring your own.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Snowball Spoon Relay -->
-  <section class="slide" aria-label="Game 1: Snowball Spoon Relay">
-    <div class="wrap">
-      <p class="eyebrow"><span>Sample game 1</span><span class="pill">8–12 min</span><span class="pill">Team relay</span></p>
-      <h2>Snowball Spoon Relay</h2>
-      <div class="game-grid">
-        <ol class="steps">
-          <li>Line up behind your team’s tape.</li>
-          <li>On the whistle, put a snowball on the spoon and <b>walk</b> to your bowl.</li>
-          <li>Drop it in, walk back, and pass the spoon to the next player.</li>
-          <li>Dropped it? Pick it up and keep going from that spot.</li>
-          <li>After 4 minutes, the whistle blows. Count your snowballs together and cheer!</li>
-        </ol>
-        <div class="side">
-          <div class="box"><h4>You need</h4><ul><li>4 big spoons, 4 bowls</li><li>60+ cotton balls</li><li>Tape for start lines</li><li>Bowls about 4–5 m away</li></ul></div>
-          <div class="box age"><h4>Ages 4–6</h4><p>Carry the snowball in your hand, or walk with a big buddy.</p></div>
-          <div class="box age"><h4>Two rounds</h4><p>Round 1 is practice. Round 2 is for real!</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Build the Christmas Tree -->
-  <section class="slide" aria-label="Game 2: Star Pass">
-    <div class="wrap">
-      <p class="eyebrow"><span>Sample game 2</span><span class="pill">8–12 min</span><span class="pill">Team relay</span></p>
-      <h2>Star Pass: Over &amp; Under</h2>
-      <div class="game-grid">
-        <ol class="steps">
-          <li>Each team stands in one straight line, all facing the front.</li>
-          <li>The first player holds the star. On the whistle, pass it <b>over</b> your head.</li>
-          <li>The next player passes it <b>under</b> their legs. Keep going: over, under, over, under…</li>
-          <li>The last player walks the star to the front of the line and starts again.</li>
-          <li>When the first player is back at the front, the whole team sits down and shouts its cheer!</li>
-        </ol>
-        <div class="side">
-          <div class="box"><h4>You need</h4><ul><li>4 paper stars (or any soft ball)</li><li>That’s it!</li></ul></div>
-          <div class="box age"><h4>Ages 4–6</h4><p>Can pass it to the side instead. Big kids stand next to the little ones to help.</p></div>
-          <div class="box age"><h4>Rounds</h4><p>Play 3 rounds. In round 3, everyone passes it <b>under</b> only!</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Freeze Dance -->
-  <section class="slide" aria-label="Game 3: Christmas Freeze Dance">
-    <div class="wrap">
-      <p class="eyebrow"><span>Sample game 3</span><span class="pill">5–8 min</span><span class="pill">Everyone</span></p>
-      <h2>Christmas Freeze Dance</h2>
-      <div class="game-grid">
-        <ol class="steps">
-          <li>Music on: dance in your own space.</li>
-          <li>Music off: <b>FREEZE</b> in the pose that’s called out!</li>
-          <li>Moved? No problem. Do a funny forfeit and jump back in.</li>
-          <li>Nobody sits out. Play 5–6 rounds.</li>
-        </ol>
-        <div class="side">
-          <div class="box"><h4>Freeze like a…</h4>
-            <div class="chips"><span class="chip">Angel</span><span class="chip">Sheep</span><span class="chip">Snowman</span><span class="chip">Star</span><span class="chip">Shepherd looking at the star</span><span class="chip">Wise man with a gift</span></div>
-          </div>
-          <div class="box age"><h4>Funny forfeits</h4><p>3 sheep “BAA”s · Spin like an ornament · Jingle like a bell</p></div>
-          <div class="box age"><h4>Make it harder</h4><p>Hold each freeze pose for a count of 5!</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. Backup: Nativity Puzzle -->
-  <section class="slide" aria-label="Backup game: Nativity Puzzle">
-    <div class="wrap">
-      <p class="eyebrow"><span>Sample backup game</span><span class="pill">5–8 min</span><span class="pill">Quiet &amp; seated</span></p>
-      <h2>Nativity Puzzle</h2>
-      <div class="game-grid">
-        <ol class="steps">
-          <li>Each team gets one envelope of puzzle pieces.</li>
-          <li>On the whistle, put the nativity picture together on the floor.</li>
-          <li>Finished? Shout your team cheer!</li>
-          <li>Bonus: name 3 people or animals in the picture.</li>
-        </ol>
-        <div class="side">
-          <div class="box"><h4>You need</h4><ul><li>4 printed nativity pictures (A4 or A3)</li><li>Each cut into 8 big pieces</li><li>4 envelopes</li></ul></div>
-          <div class="box age"><h4>When to use it</h4><p>A game finishes early, or the room needs to calm down.</p></div>
         </div>
       </div>
     </div>
@@ -702,13 +706,12 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   <!-- Closing -->
   <section class="slide close-slide" aria-label="Closing">
     <div class="wrap">
-      <p class="eyebrow">Everyone say it together</p>
       <div class="repeat">
         <span>God loves me.</span>
         <span>Jesus came for me.</span>
         <span>Jesus is the greatest gift!</span>
       </div>
-      <p class="muted">Merry Christmas! Everyone come together for a group photo.</p>
+      <p class="muted">Everyone gather for a group photo!</p>
     </div>
   </section>
 
@@ -756,8 +759,17 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     prev.disabled = current === 0;
     next.disabled = current === slides.length - 1;
     try { sessionStorage.setItem('gg-slide', String(current)); } catch (e) {}
+    slides.forEach(function (s, j) {
+      var f = s.querySelector('iframe[data-src]');
+      if (!f) return;
+      if (j === current) { if (!f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src')); }
+      else if (f.getAttribute('src')) f.removeAttribute('src');
+    });
+    if (onSlide) onSlide();
     placeStar();
   }
+  function onVideo() { return slides[current].classList.contains('video-slide'); }
+  var onSlide = null;
 
   var star = document.getElementById('skyStar');
   var beam = document.getElementById('beam');
@@ -928,7 +940,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   }
 
   function startMusic() {
-    if (playing) return;
+    if (playing || onVideo()) return;
     if (!ctx && !setupAudio()) return;
     playing = true;
     ctx.resume();
@@ -961,6 +973,12 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     try { localStorage.setItem('gg-music', wantMusic ? 'on' : 'off'); } catch (e) {}
     if (wantMusic) startMusic(); else stopMusic();
   }
+
+  var gestured = false;
+  onSlide = function () {
+    if (onVideo()) { if (playing) stopMusic(); }
+    else if (wantMusic && gestured && !playing) startMusic();
+  };
 
   musicBtn.addEventListener('click', function (e) { e.stopPropagation(); toggleMusic(); });
   document.addEventListener('keydown', function (e) {
