@@ -222,21 +222,9 @@ p { margin: 0; }
 .story-head { display: flex; flex-wrap: wrap; gap: .6em 1.5em; align-items: baseline; justify-content: space-between; }
 .legend { display: flex; flex-wrap: wrap; gap: .6em 1.2em; font-size: var(--t-small); font-weight: 700; color: var(--muted); }
 
-/* Lesson video */
-.video-slide .wrap { align-items: center; text-align: center; gap: clamp(10px, 2vmin, 20px); }
-.video-frame { width: min(100%, calc((100vh - 360px) * 16 / 9)); min-width: min(100%, 320px); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
-.video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-.video-slide .note a { color: var(--gold); font-weight: 800; }
-
-/* Lesson: The Greatest Gift */
-.lesson .wrap { max-width: 980px; margin-inline: 0 auto; }
-.lesson .tell { font-size: calc(var(--t-body) * 1.25); line-height: 1.5; max-width: 40ch; margin: 0; }
-.lesson .tell b { color: var(--gold); font-weight: 800; }
-.verse { margin: 0; padding: .7em 1em; max-width: 46ch; border-left: 4px solid var(--gold); background: color-mix(in srgb, var(--night-2) 80%, transparent); border-radius: 0 12px 12px 0; }
-.verse p { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: calc(var(--t-body) * 1.15); line-height: 1.35; }
-.verse cite { display: block; margin-top: .45em; font-style: normal; font-size: var(--t-small); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
-.lesson .pray { font-size: var(--t-body); color: var(--muted); max-width: 52ch; margin: 0; }
-.lesson .pray b { color: var(--ink); }
+/* Lesson: big question / title cards */
+.big-q { font-size: var(--t-hero); max-width: 16ch; line-height: 1.1; }
+.big-q span { color: var(--gold); }
 
 /* Closing */
 .close-slide .wrap { align-items: center; text-align: center; }
@@ -541,78 +529,38 @@ body { margin: 0; }
     </div>
   </section>
 
-  <!-- Lesson video -->
-  <section class="slide video-slide" aria-label="Video: The Story of Christmas">
+  <!-- Section: Praise and worship -->
+  <section class="slide close-slide video-slide" aria-label="Praise and worship">
     <div class="wrap">
-      <p class="eyebrow">Watch together</p>
-      <h2>The Story of Christmas</h2>
-      <div class="video-frame"><iframe data-src="https://www.youtube-nocookie.com/embed/bxuObnjeUP4?rel=0&amp;playsinline=1" title="Hey-O! Stories of the Bible: The Story of Christmas" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-      <p class="note">7 minutes · Video by Saddleback Kids · <a href="https://www.youtube.com/watch?v=bxuObnjeUP4" target="_blank" rel="noopener">Open on YouTube</a></p>
+      <h2 class="big-q"><span>Praise &amp; Worship</span></h2>
+      <p class="muted">Everyone stand up and sing!</p>
     </div>
   </section>
 
-  <!-- Lesson: The Greatest Gift -->
-  <section class="slide lesson" aria-label="Lesson 1: God makes a promise">
+  <!-- Lesson: opening question -->
+  <section class="slide close-slide" aria-label="Question: best gift">
     <div class="wrap">
-      <p class="eyebrow">The Greatest Gift · 1 of 7</p>
-      <h2>God makes a promise</h2>
-      <p class="tell">Long before Jesus was born, God promised to send a special baby who would be <b>King forever</b>.</p>
-      <blockquote class="verse"><p>“For to us a child is born, to us a son is given… and he will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.”</p><cite>Isaiah 9:6</cite></blockquote>
+      <h2 class="big-q">What is the <span>best gift</span> you have ever received?</h2>
     </div>
   </section>
 
-  <section class="slide lesson" aria-label="Lesson 2: An angel visits Mary">
+  <!-- Lesson: title card (video is played from the downloaded copy) -->
+  <section class="slide close-slide video-slide" aria-label="Lesson">
     <div class="wrap">
-      <p class="eyebrow">The Greatest Gift · 2 of 7</p>
-      <h2>An angel visits Mary</h2>
-      <p class="tell">The angel Gabriel came to a young woman named Mary with amazing news: she would have <b>God’s own Son</b>.</p>
-      <blockquote class="verse"><p>“Do not be afraid, Mary… You will conceive and give birth to a son, and you are to call him Jesus.”</p><cite>Luke 1:30–31</cite></blockquote>
+      <p class="eyebrow">Lesson</p>
+      <h2 class="big-q"><span>The Story of Christmas</span></h2>
+      <p class="muted">Luke 2 · Matthew 1–2</p>
     </div>
   </section>
 
-  <section class="slide lesson" aria-label="Lesson 3: Joseph’s dream">
+  <!-- Lesson: what we learned -->
+  <section class="slide close-slide" aria-label="Lesson takeaway">
     <div class="wrap">
-      <p class="eyebrow">The Greatest Gift · 3 of 7</p>
-      <h2>Joseph’s dream</h2>
-      <p class="tell">An angel told Joseph in a dream to take care of Mary and the baby. The baby would be called <b>Immanuel: God with us</b>.</p>
-      <blockquote class="verse"><p>“She will give birth to a son, and you are to give him the name Jesus, because he will save his people from their sins.”</p><cite>Matthew 1:21</cite></blockquote>
-    </div>
-  </section>
-
-  <section class="slide lesson" aria-label="Lesson 4: No room in Bethlehem">
-    <div class="wrap">
-      <p class="eyebrow">The Greatest Gift · 4 of 7</p>
-      <h2>No room in Bethlehem</h2>
-      <p class="tell">Mary and Joseph travelled to Bethlehem. Every room was full, so Jesus was born where the animals slept and laid in a <b>manger</b>.</p>
-      <blockquote class="verse"><p>“She wrapped him in cloths and placed him in a manger, because there was no guest room available for them.”</p><cite>Luke 2:7</cite></blockquote>
-    </div>
-  </section>
-
-  <section class="slide lesson" aria-label="Lesson 5: Angels and shepherds">
-    <div class="wrap">
-      <p class="eyebrow">The Greatest Gift · 5 of 7</p>
-      <h2>Angels and shepherds</h2>
-      <p class="tell">That night, shepherds were watching their sheep. Angels filled the sky with <b>the best news ever</b>! The shepherds ran to find Jesus.</p>
-      <blockquote class="verse"><p>“I bring you good news that will cause great joy for all the people. Today in the town of David a Savior has been born to you; he is the Messiah, the Lord.”</p><cite>Luke 2:10–11</cite></blockquote>
-    </div>
-  </section>
-
-  <section class="slide lesson" aria-label="Lesson 6: The star and the wise men">
-    <div class="wrap">
-      <p class="eyebrow">The Greatest Gift · 6 of 7</p>
-      <h2>The star and the wise men</h2>
-      <p class="tell">Wise men followed a bright star all the way to Jesus. They <b>worshipped Him</b> and gave Him gifts of gold, frankincense and myrrh.</p>
-      <blockquote class="verse"><p>“When they saw the star, they were overjoyed… they bowed down and worshiped him. Then they opened their treasures and presented him with gifts.”</p><cite>Matthew 2:10–11</cite></blockquote>
-    </div>
-  </section>
-
-  <section class="slide lesson" aria-label="Lesson 7: The greatest gift">
-    <div class="wrap">
-      <p class="eyebrow">The Greatest Gift · 7 of 7</p>
-      <h2>God gave us the greatest gift</h2>
-      <p class="tell">The wise men brought gifts to Jesus. But God gave the first and best gift of all: <b>Jesus Himself</b>, because He loves us so much.</p>
-      <blockquote class="verse"><p>“For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.”</p><cite>John 3:16</cite></blockquote>
-      <p class="pray"><b>Let’s pray:</b> Thank you, God, for loving us and giving us Jesus, the greatest gift. Amen.</p>
+      <div class="repeat">
+        <span>God loves me.</span>
+        <span>Jesus came for me.</span>
+        <span>Jesus is the greatest gift!</span>
+      </div>
     </div>
   </section>
 
@@ -643,6 +591,14 @@ body { margin: 0; }
     </div>
   </section>
 
+  <!-- Section: Games -->
+  <section class="slide close-slide" aria-label="Games">
+    <div class="wrap">
+      <h2 class="big-q"><span>Christmas Games</span></h2>
+      <p class="muted">Go to your team and listen to your LifeShaper.</p>
+    </div>
+  </section>
+
   <!-- 4. Rules & points -->
   <section class="slide" aria-label="Game rules">
     <div class="wrap">
@@ -670,6 +626,14 @@ body { margin: 0; }
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Section: Gift Exchange -->
+  <section class="slide close-slide" aria-label="Gift Exchange">
+    <div class="wrap">
+      <h2 class="big-q"><span>Gift Exchange</span></h2>
+      <p class="muted">Get your gift and find your circle.</p>
     </div>
   </section>
 
@@ -733,7 +697,6 @@ body { margin: 0; }
         <span>Jesus came for me.</span>
         <span>Jesus is the greatest gift!</span>
       </div>
-      <p class="muted">Everyone gather for a group photo!</p>
     </div>
   </section>
 
